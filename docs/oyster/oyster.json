@@ -1,6 +1,6 @@
 {
- "day": "2026-11-29",
- "made": "2026-11-29 07:56 UTC",
+ "day": "2026-11-30",
+ "made": "2026-11-30 08:22 UTC",
  "demo": false,
  "box": [
   23.56,
@@ -51,7 +51,6 @@
   }
  ],
  "sst_days": [
-  "2026-10-29",
   "2026-10-30",
   "2026-10-31",
   "2026-11-01",
@@ -80,7 +79,8 @@
   "2026-11-24",
   "2026-11-25",
   "2026-11-26",
-  "2026-11-27"
+  "2026-11-27",
+  "2026-11-28"
  ],
  "chl_days": [
   "2026-11-13",
@@ -97,13 +97,14 @@
   "2026-11-24",
   "2026-11-25",
   "2026-11-26",
-  "2026-11-27"
+  "2026-11-27",
+  "2026-11-28"
  ],
- "sst_day": "2026-11-27",
- "chl_day": "2026-11-27",
+ "sst_day": "2026-11-28",
+ "chl_day": "2026-11-28",
  "s2": {
   "day": "2026-11-27",
-  "age": 2,
+  "age": 3,
   "ids": [
    "S2C_28QCM_20261127_0_L2A",
    "S2C_28QDM_20261127_0_L2A"
@@ -113,12 +114,118 @@
    1782
   ]
  },
- "wind": null,
+ "wind": {
+  "t0": "2026-11-30T08:00",
+  "speed": [
+   10,
+   10,
+   11,
+   11,
+   11,
+   10,
+   11,
+   14,
+   18,
+   17,
+   17,
+   16,
+   17,
+   15,
+   14,
+   13,
+   12,
+   11,
+   11,
+   11,
+   11,
+   10,
+   10,
+   10,
+   10,
+   9,
+   9,
+   9,
+   8,
+   7,
+   8,
+   11,
+   15,
+   15,
+   12,
+   14,
+   12,
+   11,
+   10,
+   8,
+   7,
+   7,
+   7,
+   8,
+   8,
+   6,
+   6,
+   5
+  ],
+  "dir": [
+   57,
+   54,
+   55,
+   59,
+   58,
+   51,
+   32,
+   16,
+   13,
+   18,
+   21,
+   24,
+   30,
+   33,
+   39,
+   39,
+   39,
+   43,
+   47,
+   50,
+   54,
+   57,
+   64,
+   62,
+   66,
+   69,
+   67,
+   61,
+   45,
+   36,
+   19,
+   6,
+   6,
+   12,
+   17,
+   24,
+   30,
+   32,
+   32,
+   30,
+   30,
+   25,
+   29,
+   37,
+   44,
+   54,
+   66,
+   82
+  ],
+  "now_kn": 10,
+  "max_kn": 18,
+  "dir_now": 57
+ },
  "sources": {
   "s2": "Sentinel-2 L2A (ESA Copernicus, Earth Search)",
   "sst": "NASA MUR 1 km",
   "chl": "Copernicus Marine ocean colour (L4, 1 km)",
-  "clim": "cmems_obs-oc_atl_bgc-plankton_my_l4-gapfree-multi-1km_P1D (5 ans / سنوات)"
+  "clim": "cmems_obs-oc_atl_bgc-plankton_my_l4-gapfree-multi-1km_P1D (5 ans / سنوات)",
+  "wind": "Open-Meteo"
  },
  "zones": [
   {
@@ -137,10 +244,10 @@
      "fr": "Bonnes conditions de croissance : nourriture suffisante, température adaptée"
     }
    ],
-   "sst": 20.07,
-   "chl": 6.26,
-   "chl_normal": 4.6,
-   "chl_ratio": 1.36,
+   "sst": 20.34,
+   "chl": 5.33,
+   "chl_normal": 4.51,
+   "chl_ratio": 1.18,
    "s2": {
     "ndci": -0.134,
     "ndci_p90": -0.106,
@@ -148,7 +255,6 @@
     "px": 43492
    },
    "sst_series": [
-    21.27,
     20.73,
     20.74,
     20.59,
@@ -176,8 +282,9 @@
     20.24,
     20.05,
     20.16,
-    20.44,
-    20.07
+    19.86,
+    20.2,
+    20.34
    ],
    "chl_series": [
     2.5,
@@ -194,7 +301,8 @@
     4.76,
     6.49,
     5.91,
-    6.26
+    6.26,
+    5.33
    ]
   },
   {
@@ -204,19 +312,19 @@
    "lat": 23.65,
    "lon": -15.85,
    "approx": true,
-   "level": 1,
+   "level": 0,
    "reasons": [
     {
-     "level": 1,
-     "key": "rise",
-     "ar": "الكلوروفيل أعلى ×1.9 عن المعتاد في هذا الموسم (9.6 mg/m³)",
-     "fr": "Chlorophylle ×1.9 par rapport à la normale de saison (9.6 mg/m³)"
+     "level": 0,
+     "key": "good",
+     "ar": "ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة",
+     "fr": "Bonnes conditions de croissance : nourriture suffisante, température adaptée"
     }
    ],
-   "sst": 20.07,
-   "chl": 9.6,
-   "chl_normal": 4.94,
-   "chl_ratio": 1.94,
+   "sst": 20.24,
+   "chl": 5.27,
+   "chl_normal": 5.03,
+   "chl_ratio": 1.05,
    "s2": {
     "ndci": -0.147,
     "ndci_p90": -0.114,
@@ -224,7 +332,6 @@
     "px": 23862
    },
    "sst_series": [
-    21.21,
     20.7,
     20.69,
     20.61,
@@ -250,10 +357,11 @@
     20.47,
     20.45,
     20.22,
-    20.05,
-    20.16,
-    20.67,
-    20.07
+    20.04,
+    20.17,
+    19.88,
+    20.21,
+    20.24
    ],
    "chl_series": [
     2.86,
@@ -270,7 +378,8 @@
     6.47,
     27.45,
     4.41,
-    9.6
+    9.6,
+    5.27
    ]
   },
   {
@@ -289,10 +398,10 @@
      "fr": "Bonnes conditions de croissance : nourriture suffisante, température adaptée"
     }
    ],
-   "sst": 20.0,
-   "chl": 4.86,
-   "chl_normal": 5.25,
-   "chl_ratio": 0.93,
+   "sst": 19.96,
+   "chl": 4.52,
+   "chl_normal": 5.2,
+   "chl_ratio": 0.87,
    "s2": {
     "ndci": -0.174,
     "ndci_p90": -0.147,
@@ -300,7 +409,6 @@
     "px": 43528
    },
    "sst_series": [
-    21.19,
     20.73,
     20.77,
     20.72,
@@ -326,10 +434,11 @@
     20.41,
     20.35,
     20.17,
-    19.97,
+    19.96,
     20.05,
-    20.36,
-    20.0
+    19.94,
+    19.97,
+    19.96
    ],
    "chl_series": [
     2.35,
@@ -346,7 +455,8 @@
     6.21,
     5.88,
     4.92,
-    4.86
+    4.86,
+    4.52
    ]
   },
   {
@@ -365,9 +475,9 @@
      "fr": "Bonnes conditions de croissance : nourriture suffisante, température adaptée"
     }
    ],
-   "sst": 19.85,
-   "chl": 5.92,
-   "chl_normal": 6.52,
+   "sst": 19.88,
+   "chl": 5.95,
+   "chl_normal": 6.56,
    "chl_ratio": 0.91,
    "s2": {
     "ndci": -0.112,
@@ -376,7 +486,6 @@
     "px": 43455
    },
    "sst_series": [
-    21.1,
     20.72,
     20.78,
     20.85,
@@ -404,8 +513,9 @@
     20.26,
     20.12,
     20.22,
-    20.26,
-    19.85
+    20.03,
+    19.87,
+    19.88
    ],
    "chl_series": [
     2.48,
@@ -422,7 +532,8 @@
     4.62,
     6.24,
     8.54,
-    5.92
+    5.92,
+    5.95
    ]
   },
   {
@@ -442,9 +553,9 @@
     }
    ],
    "sst": 19.77,
-   "chl": 6.02,
-   "chl_normal": 5.66,
-   "chl_ratio": 1.06,
+   "chl": 5.16,
+   "chl_normal": 5.61,
+   "chl_ratio": 0.92,
    "s2": {
     "ndci": 0.135,
     "ndci_p90": 0.189,
@@ -452,7 +563,6 @@
     "px": 3675
    },
    "sst_series": [
-    21.03,
     20.71,
     20.72,
     20.83,
@@ -480,7 +590,8 @@
     20.36,
     20.27,
     20.34,
-    20.23,
+    19.94,
+    19.78,
     19.77
    ],
    "chl_series": [
@@ -498,11 +609,12 @@
     5.47,
     9.48,
     5.27,
-    6.02
+    6.02,
+    5.16
    ]
   }
  ],
  "level": 1,
- "msg_ar": "🦪 مدار المحار · خليج الداخلة · 2026-11-29\n\n🟢 لاسارگا: 20.1° · كلوروفيل 6.3 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟡 دونا بلانكا: 20.1° · كلوروفيل 9.6 — الكلوروفيل أعلى ×1.9 عن المعتاد في هذا الموسم (9.6 mg/m³)\n🟢 وسط الخليج: 20.0° · كلوروفيل 4.9 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟢 بوطلحة: 19.9° · كلوروفيل 5.9 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟡 تنيكير: 19.8° · كلوروفيل 6.0 — ماء عكر (~398 FNU): غذاء أقل جودة ورواسب\n\n⚠️ الأقمار لا تقيس السموم. القرار الرسمي للجني والبيع: نشرات INRH وكتابة الدولة المكلفة بالصيد البحري.",
- "msg_fr": "🦪 Madar Huîtres · Baie de Dakhla · 2026-11-29\n\n🟢 La Sarga : 20.1° · chl 6.3 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟡 Duna Blanca : 20.1° · chl 9.6 — Chlorophylle ×1.9 par rapport à la normale de saison (9.6 mg/m³)\n🟢 Centre de la baie : 20.0° · chl 4.9 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟢 Boutalha : 19.9° · chl 5.9 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟡 Tiniguir : 19.8° · chl 6.0 — Eau trouble (~398 FNU) : sédiments, alimentation moins bonne\n\n⚠️ Les satellites ne mesurent pas les toxines. Décision officielle de récolte et de vente : bulletins INRH / Pêche maritime."
+ "msg_ar": "🦪 مدار المحار · خليج الداخلة · 2026-11-30\n\n🟢 لاسارگا: 20.3° · كلوروفيل 5.3 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟢 دونا بلانكا: 20.2° · كلوروفيل 5.3 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟢 وسط الخليج: 20.0° · كلوروفيل 4.5 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟢 بوطلحة: 19.9° · كلوروفيل 6.0 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟡 تنيكير: 19.8° · كلوروفيل 5.2 — ماء عكر (~398 FNU): غذاء أقل جودة ورواسب\n\n💨 الرياح 48 ساعة: حتى 18 عقدة\n\n⚠️ الأقمار لا تقيس السموم. القرار الرسمي للجني والبيع: نشرات INRH وكتابة الدولة المكلفة بالصيد البحري.",
+ "msg_fr": "🦪 Madar Huîtres · Baie de Dakhla · 2026-11-30\n\n🟢 La Sarga : 20.3° · chl 5.3 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟢 Duna Blanca : 20.2° · chl 5.3 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟢 Centre de la baie : 20.0° · chl 4.5 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟢 Boutalha : 19.9° · chl 6.0 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟡 Tiniguir : 19.8° · chl 5.2 — Eau trouble (~398 FNU) : sédiments, alimentation moins bonne\n\n💨 Vent 48 h : jusqu'à 18 nœuds\n\n⚠️ Les satellites ne mesurent pas les toxines. Décision officielle de récolte et de vente : bulletins INRH / Pêche maritime."
 }
