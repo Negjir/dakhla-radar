@@ -1,57 +1,57 @@
 {
-  "data_day": "2026-11-28",
+  "data_day": "2026-11-29",
   "demo": false,
   "reports_used": 0,
   "zones": [
     {
       "id": "A",
-      "lat": 25.675,
-      "lon": -14.925,
+      "lat": 24.0,
+      "lon": -16.71,
       "confidence": 95,
-      "distance_nm": 130,
-      "bearing_deg": 25,
-      "fuel_l": 3905,
-      "depth_m": 91
+      "distance_nm": 47,
+      "bearing_deg": 292,
+      "fuel_l": 1397,
+      "depth_m": 90
     },
     {
       "id": "B",
-      "lat": 22.125,
-      "lon": -17.525,
+      "lat": 22.23,
+      "lon": -17.43,
       "confidence": 95,
-      "distance_nm": 130,
+      "distance_nm": 121,
       "bearing_deg": 223,
-      "fuel_l": 3889,
-      "depth_m": 804
+      "fuel_l": 3643,
+      "depth_m": 821
     },
     {
       "id": "C",
-      "lat": 24.025,
-      "lon": -16.625,
-      "confidence": 85,
-      "distance_nm": 43,
-      "bearing_deg": 297,
-      "fuel_l": 1288,
-      "depth_m": 82
+      "lat": 25.47,
+      "lon": -15.15,
+      "confidence": 95,
+      "distance_nm": 114,
+      "bearing_deg": 22,
+      "fuel_l": 3421,
+      "depth_m": 84
     },
     {
       "id": "D",
-      "lat": 23.025,
-      "lon": -17.275,
-      "confidence": 83,
-      "distance_nm": 85,
-      "bearing_deg": 241,
-      "fuel_l": 2544,
-      "depth_m": 783
+      "lat": 25.98,
+      "lon": -14.79,
+      "confidence": 94,
+      "distance_nm": 150,
+      "bearing_deg": 24,
+      "fuel_l": 4495,
+      "depth_m": 101
     },
     {
       "id": "E",
-      "lat": 24.575,
-      "lon": -16.475,
-      "confidence": 82,
-      "distance_nm": 60,
-      "bearing_deg": 330,
-      "fuel_l": 1808,
-      "depth_m": 512
+      "lat": 23.25,
+      "lon": -17.61,
+      "confidence": 93,
+      "distance_nm": 97,
+      "bearing_deg": 254,
+      "fuel_l": 2900,
+      "depth_m": 1802
     }
   ]
 }
