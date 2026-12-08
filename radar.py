@@ -119,6 +119,8 @@ CHL_ERDDAP = CFG.get("chl_erddap") or [
 ]
 MAX_AGE_DAYS = CFG.get("max_data_age_days", 5)
 SOURCES = {}   # what was actually used today, shown in the message and page
+FRESH = {}     # newest clear-sky layers laid over the base maps (fresh.py)
+DRIFT = {}     # zone drift with the forecast currents (drift.py)
 
 
 def erddap(src, day, box):
@@ -209,6 +211,28 @@ def load_real(day, box):
     clon = "longitude" if "longitude" in chl_da.coords else "lon"
     chl = chl_da.sortby(clat).interp({clat: np.sort(lats), clon: lons}, method="linear").sortby(clat, ascending=False).values.astype("float32")
     return lats, lons, sst, chl, sst_day
+
+
+def add_fresh(lats, lons, sst, chl, data_day, box):
+    """Newest clear-sky passes (NOAA NRT, Sentinel-3 NRT) over the gap-free base. Never fails the run."""
+    try:
+        import fresh
+        sst, chl, info = fresh.apply(lats, lons, sst, chl, data_day, box)
+        FRESH.update(info)
+    except Exception as e:  # noqa: BLE001
+        print("[warn] fresh layer:", e)
+    return sst, chl
+
+
+def seen_time(data_day):
+    """When the satellite last saw the sea in this map (UTC): the newest fresh layer, else midday of the base day."""
+    times = [v["time"] for k, v in FRESH.items() if k in ("sst", "chl") and isinstance(v, dict)]
+    for t in sorted(times, reverse=True):
+        try:
+            return dt.datetime.fromisoformat(t[:16]) if len(t) > 10 else dt.datetime.fromisoformat(t + "T12:00")
+        except ValueError:
+            pass
+    return dt.datetime.fromisoformat(f"{data_day}T12:00")
 
 
 def load_demo(day, box):
@@ -386,11 +410,24 @@ def message(zones, data_day):
         f"أفضل منطقة: {z['id']} (ثقة {z['confidence']}%)",
         f"الموقع: {pos(z['lat'], z['lon'])}" + (f" · عمق ~{ltr(str(z['depth_m']) + ' m')}" if z.get("depth_m") else ""),
         f"من الميناء: {away} ({COMPASS_AR[k]})",
+    ]
+    if z.get("arrival"):
+        ar = z["arrival"]
+        lines += [
+            f"📍 الموقع المتوقع عند وصولك (إن خرجت الآن): {pos(ar['lat'], ar['lon'])}",
+            f"   تحرّكت المنطقة {ltr(str(ar['moved_km']) + ' km')} مع التيارات منذ آخر صورة (قبل {ltr(str(ar['hours_since_seen']) + ' h')})",
+            f"   صالحة حتى {ltr(ar['valid_until_utc'].replace('T', ' ') + ' UTC')}",
+        ]
+    lines += [
         f"الوقود ذهاباً وإياباً ≈ {fuel}",
         "",
         "مناطق أخرى:",
     ]
     for o in zones[1:]:
+        if o.get("arrival"):
+            o_ar = o["arrival"]
+            lines.append(f"المنطقة {o['id']} عند الوصول: {pos(o_ar['lat'], o_ar['lon'])} · ثقة {o['confidence']}%")
+            continue
         dist = ltr("%s nm" % o["distance_nm"])
         dep = f" · عمق ~{ltr(str(o['depth_m']) + ' m')}" if o.get("depth_m") else ""
         lines.append(f"المنطقة {o['id']}: {pos(o['lat'], o['lon'])} · {dist} · ثقة {o['confidence']}%{dep}")
@@ -398,6 +435,9 @@ def message(zones, data_day):
         lines += ["", "المصادر: " + " · ".join(f"{'حرارة' if lab == 'SST' else 'كلوروفيل'} {ltr(v)}" for lab, v in SOURCES.items())
                   + (f" · عمق {ltr(SOURCES_EXTRA['DEPTH'])}" if "DEPTH" in SOURCES_EXTRA else "")]
         lines += ["العمق تقريبي (GEBCO) ولا يصلح للملاحة."] if "DEPTH" in SOURCES_EXTRA else []
+    if FRESH.get("sst") or FRESH.get("chl"):
+        lines += ["آخر صورة: " + " · ".join(f"{'حرارة' if k == 'sst' else 'كلوروفيل'} {ltr(v['source'] + ' ' + v['time'].replace('T', ' '))}"
+                                          for k, v in FRESH.items() if k in ("sst", "chl"))]
     lines += ["", "بعد الصيد أرسل: الموقع، الكمية، النوع، ساعات البحث."]
     return "\n".join(lines)
 
@@ -555,6 +595,8 @@ def main():
     day = dt.date.fromisoformat(a.date) if a.date else dt.date.today()
     box = CFG["box"]
     lats, lons, sst, chl, data_day = (load_demo if a.demo else load_real)(day, box)
+    if not a.demo and not a.date:
+        sst, chl = add_fresh(lats, lons, sst, chl, data_day, box)
     global DEPTH
     import bathy
     if a.demo:
@@ -571,6 +613,13 @@ def main():
         if DEPTH is not None:
             j, i = int(np.argmin(abs(lats - z["lat"]))), int(np.argmin(abs(lons - z["lon"])))
             z["depth_m"] = int(round(float(DEPTH[j, i]))) if np.isfinite(DEPTH[j, i]) else None
+    if not a.demo and not a.date and zones:
+        try:
+            import drift
+            DRIFT.update(drift.apply(zones, box, seen_time(data_day), CFG["port"], CFG.get("vessel_speed_kn", 10),
+                                     nm_between=nm_between, bearing=bearing))
+        except Exception as e:  # noqa: BLE001
+            print("[warn] drift:", e)
     msg = message(zones, data_day)
     sp = None
     try:   # one model per species (sardine, sardinella, mackerel, horse mackerel), night and day
@@ -586,6 +635,8 @@ def main():
     draw_map(lats, lons, sst, chl, score, grad, zones, data_day, OUT / "archive" / f"{data_day}.png", demo=a.demo)
     (OUT / "message.txt").write_text(msg, encoding="utf-8")
     (OUT / "zones.json").write_text(json.dumps({"data_day": data_day, "demo": a.demo, "reports_used": len(reports),
+                                                "seen_utc": seen_time(data_day).strftime("%Y-%m-%dT%H:%M") if not a.demo else None,
+                                                "fresh": FRESH, "drift": DRIFT,
                                                 "zones": zones}, ensure_ascii=False, indent=2), encoding="utf-8")
     with (OUT / "archive" / "zones_history.csv").open("a", encoding="utf-8") as f:
         for z in zones:

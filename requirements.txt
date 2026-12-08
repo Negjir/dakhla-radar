@@ -3,3 +3,4 @@ xarray
 numpy
 scipy
 matplotlib
+eumdac

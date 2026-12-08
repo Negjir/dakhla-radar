@@ -2,8 +2,13 @@ name: Daily fish radar
 
 on:
   schedule:
-    - cron: "0 5 * * *"    # morning: today's satellite map (05:00 UTC)
-    - cron: "0 18 * * *"   # evening: 3-day forecast (18:00 UTC)
+    # Off the hour: GitHub delays runs queued at :00 by hours. Each satellite run has a backup that
+    # only works if the main one has not published in the last 2.5 hours.
+    - cron: "23 3 * * *"   # pre-dawn map, ready before the vessels leave
+    - cron: "13 4 * * *"   #   backup
+    - cron: "53 13 * * *"  # afternoon map with the late-morning / midday passes
+    - cron: "43 14 * * *"  #   backup
+    - cron: "37 18 * * *"  # evening: 3-day forecast
   workflow_dispatch:
     inputs:
       mode:
@@ -31,26 +36,43 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
+      - name: Skip a backup run if the main run already published
+        id: gate
+        run: |
+          SKIP=false
+          if [ "${{ github.event.schedule }}" = "13 4 * * *" ] || [ "${{ github.event.schedule }}" = "43 14 * * *" ]; then
+            LAST=$(git log -1 --format=%ct -- docs/radar.json || echo 0)
+            AGE=$(( $(date +%s) - ${LAST:-0} ))
+            if [ "$AGE" -lt 9000 ]; then SKIP=true; fi
+            echo "last radar publish ${AGE}s ago -> skip=$SKIP"
+          fi
+          echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
       - run: pip install -r requirements.txt
+        if: steps.gate.outputs.skip != 'true'
       - name: Build map
+        if: steps.gate.outputs.skip != 'true'
         env:
           COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.CMEMS_USER }}
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.CMEMS_PASS }}
+          EUMETSAT_KEY: ${{ secrets.EUMETSAT_KEY }}
+          EUMETSAT_SECRET: ${{ secrets.EUMETSAT_SECRET }}
         run: |
           SCRIPT=radar.py
           if [ "${{ github.event.inputs.mode }}" = "coastal" ]; then SCRIPT=coastal.py; fi
-          if [ "${{ github.event.schedule }}" = "0 18 * * *" ] || [ "${{ github.event.inputs.mode }}" = "forecast" ]; then SCRIPT=forecast.py; fi
+          if [ "${{ github.event.schedule }}" = "37 18 * * *" ] || [ "${{ github.event.inputs.mode }}" = "forecast" ]; then SCRIPT=forecast.py; fi
           ARGS=""
           if [ -n "${{ github.event.inputs.date }}" ]; then ARGS="$ARGS --date ${{ github.event.inputs.date }}"; fi
           if [ "${{ github.event.inputs.demo }}" = "true" ]; then ARGS="$ARGS --demo"; fi
           echo "Running $SCRIPT $ARGS"
           python $SCRIPT $ARGS
       - name: Coastal radar (artisanal boats)
-        if: github.event.schedule == '0 5 * * *' || github.event.inputs.mode == 'today' || github.event.inputs.mode == ''
+        if: steps.gate.outputs.skip != 'true' && github.event.schedule != '37 18 * * *' && github.event.inputs.mode != 'forecast' && github.event.inputs.mode != 'coastal'
         continue-on-error: true
         env:
           COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.CMEMS_USER }}
@@ -61,6 +83,7 @@ jobs:
           if [ "${{ github.event.inputs.demo }}" = "true" ]; then ARGS="$ARGS --demo"; fi
           python coastal.py $ARGS
       - name: Save results
+        if: steps.gate.outputs.skip != 'true'
         run: |
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"
