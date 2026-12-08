@@ -9,7 +9,7 @@
   "drift": {
     "currents": "cmems_mod_glo_phy-cur_anfc_0.083deg_PT6H-i",
     "speed_kn": 10,
-    "computed_utc": "2026-12-08T14:58"
+    "computed_utc": "2026-12-08T15:01"
   },
   "zones": [
     {
@@ -22,13 +22,13 @@
       "fuel_l": 4075,
       "depth_m": 773,
       "arrival": {
-        "lat": 21.8541,
-        "lon": -17.4863,
+        "lat": 21.8538,
+        "lon": -17.4864,
         "moved_km": 11.8,
         "moved_dir_deg": 178,
         "hours_since_seen": 40.6,
-        "arrive_utc": "2026-12-09T04:34",
-        "valid_until_utc": "2026-12-09T16:34",
+        "arrive_utc": "2026-12-09T04:37",
+        "valid_until_utc": "2026-12-09T16:37",
         "distance_nm": 141,
         "bearing_deg": 218
       }
@@ -43,13 +43,13 @@
       "fuel_l": 2575,
       "depth_m": 50,
       "arrival": {
-        "lat": 24.932,
-        "lon": -15.6063,
+        "lat": 24.9319,
+        "lon": -15.6065,
         "moved_km": 25.5,
         "moved_dir_deg": 239,
         "hours_since_seen": 35.6,
-        "arrive_utc": "2026-12-08T23:34",
-        "valid_until_utc": "2026-12-09T11:34",
+        "arrive_utc": "2026-12-08T23:37",
+        "valid_until_utc": "2026-12-09T11:37",
         "distance_nm": 76,
         "bearing_deg": 13
       }
@@ -65,12 +65,12 @@
       "depth_m": 92,
       "arrival": {
         "lat": 25.4228,
-        "lon": -15.5815,
-        "moved_km": 44.4,
+        "lon": -15.582,
+        "moved_km": 44.5,
         "moved_dir_deg": 245,
         "hours_since_seen": 39.0,
-        "arrive_utc": "2026-12-09T02:58",
-        "valid_until_utc": "2026-12-09T14:58",
+        "arrive_utc": "2026-12-09T03:01",
+        "valid_until_utc": "2026-12-09T15:01",
         "distance_nm": 105,
         "bearing_deg": 10
       }
@@ -85,13 +85,13 @@
       "fuel_l": 3341,
       "depth_m": 928,
       "arrival": {
-        "lat": 22.5043,
-        "lon": -17.5047,
+        "lat": 22.5045,
+        "lon": -17.5049,
         "moved_km": 17.4,
         "moved_dir_deg": 307,
         "hours_since_seen": 38.1,
-        "arrive_utc": "2026-12-09T02:04",
-        "valid_until_utc": "2026-12-09T14:04",
+        "arrive_utc": "2026-12-09T02:07",
+        "valid_until_utc": "2026-12-09T14:07",
         "distance_nm": 113,
         "bearing_deg": 231
       }
@@ -107,12 +107,12 @@
       "depth_m": 643,
       "arrival": {
         "lat": 24.3319,
-        "lon": -16.6626,
+        "lon": -16.6627,
         "moved_km": 10.9,
         "moved_dir_deg": 253,
         "hours_since_seen": 32.2,
-        "arrive_utc": "2026-12-08T20:10",
-        "valid_until_utc": "2026-12-09T08:10",
+        "arrive_utc": "2026-12-08T20:13",
+        "valid_until_utc": "2026-12-09T08:13",
         "distance_nm": 55,
         "bearing_deg": 313
       }
