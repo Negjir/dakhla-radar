@@ -560,6 +560,14 @@ def write_console_data(lats, lons, sst, chl, score, zones, data_day, demo, speci
         cond = coastal.conditions({"lat": CFG["port"]["lat"], "lon": CFG["port"]["lon"]})
     except Exception as e:  # noqa: BLE001
         print("[info] port conditions:", e)
+        if not demo:   # keep the last good wind / tide / waves rather than an empty panel
+            try:
+                prev = json.loads((OUT / "radar.json").read_text(encoding="utf-8")).get("conditions")
+                if prev:
+                    cond = {**prev, "stale": True}
+                    print("[info] port conditions: kept the previous values")
+            except Exception:  # noqa: BLE001
+                pass
     data = {"day": data_day, "made": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "demo": demo,
             "port": {**CFG["port"], "ar": CFG["port"].get("ar", "ميناء الداخلة"), "fr": CFG["port"].get("fr", "Port de Dakhla")},
             "range_nm": CFG.get("max_range_nm", 150), "fuel_l_per_nm": CFG.get("fuel_l_per_nm", 15),

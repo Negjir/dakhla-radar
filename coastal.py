@@ -172,8 +172,19 @@ def safety(cond):
     return {"level": lvl, "wind_kn": w, "wave_m": h, "thresholds": SAFETY}
 
 
-def get_json(url):
-    return json.loads(radar.http_get(url, timeout=60).decode())
+def get_json(url, tries=4):
+    """Open-Meteo sometimes drops the TLS handshake from GitHub's servers: retry with a growing pause."""
+    import time
+
+    last = None
+    for k in range(tries):
+        try:
+            return json.loads(radar.http_get(url, timeout=60).decode())
+        except Exception as e:  # noqa: BLE001
+            last = e
+            print(f"[retry] {url.split('?')[0]} ({k + 1}/{tries}): {e}")
+            time.sleep(5 * (k + 1))
+    raise last
 
 
 def conditions(p):
