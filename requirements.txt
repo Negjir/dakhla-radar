@@ -3,4 +3,4 @@ xarray
 numpy
 scipy
 matplotlib
-eumdac
+eumdac>=4.0.0
