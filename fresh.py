@@ -253,7 +253,7 @@ def _read_s3(kind, files):
     if "quality_level" in ds:
         q = ds["quality_level"]
         qv = q.isel(time=0).values if "time" in q.dims else q.values
-        field = np.where(qv >= 4, field, np.nan)
+        field = np.where(qv >= 3, field, np.nan)
     return ds["lat"].values, ds["lon"].values, field
 
 
@@ -299,6 +299,8 @@ def sentinel3_cdse(box, lats, lons, since_hours=30, skip=()):
                 la2, lo2, field = _read_s3(kind, files)
                 g = regrid(la2, lo2, field, lats, lons)
                 ok = np.isfinite(g)
+                print(f"[fresh] CDSE {kind}: {p['Name'][:40]} valid in swath {np.isfinite(field).mean():.0%}, "
+                      f"on our map {ok.mean():.0%}, mean {np.nanmean(g) if ok.any() else float('nan'):.2f}")
                 acc_sum[ok] += g[ok]; acc_n[ok] += 1
                 newest = newest or p["ContentDate"]["Start"][:16]
             except Exception as e:  # noqa: BLE001
@@ -347,7 +349,7 @@ def apply(lats, lons, sst, chl, base_day, box):
             sst, share = merge(sst, f)
         else:
             chl, share = merge(chl, f, log=True)
+        print(f"[fresh] {kind}: {name} {when} replaces {share:.0%} of the map")
         if share > 0:
             info[kind] = {"source": name, "time": when, "share": round(share, 2)}
-            print(f"[fresh] {kind}: {name} {when} replaces {share:.0%} of the map")
     return sst, chl, info
