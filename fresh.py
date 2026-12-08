@@ -211,6 +211,105 @@ def sentinel3(box, lats, lons, since_hours=30):
     return out
 
 
+# ------------------------------------------------------------------ Sentinel-3 from Copernicus Data Space
+CDSE_TOKEN = "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token"
+CDSE_CAT = "https://catalogue.dataspace.copernicus.eu/odata/v1/Products"
+CDSE_DL = "https://download.dataspace.copernicus.eu/odata/v1/Products"
+CDSE_TYPES = {"chl": "OL_2_WFR___", "sst": "SL_2_WST___"}
+
+
+def _cdse_token(user, pw):
+    import urllib.parse
+    import urllib.request
+
+    body = urllib.parse.urlencode({"client_id": "cdse-public", "grant_type": "password",
+                                   "username": user, "password": pw}).encode()
+    with urllib.request.urlopen(urllib.request.Request(CDSE_TOKEN, data=body, headers=UA), timeout=60) as r:
+        return json.loads(r.read())["access_token"]
+
+
+def _cdse_get(url, token, timeout=300):
+    import urllib.request
+
+    req = urllib.request.Request(url, headers={**UA, "Authorization": f"Bearer {token}"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def _read_s3(kind, files):
+    """(lat, lon, field) from the files of one Sentinel-3 product."""
+    import xarray as xr
+
+    if kind == "chl":
+        geo = xr.open_dataset(files["geo_coordinates.nc"])
+        chl = xr.open_dataset(files["chl_nn.nc"])
+        v = [x for x in chl.data_vars if "chl" in x.lower() and "err" not in x.lower()][0]
+        return geo["latitude"].values, geo["longitude"].values, 10 ** chl[v].values.astype("float64")
+    nc = [f for n, f in files.items() if "L2P" in n or "WST" in n.upper()] or list(files.values())
+    ds = xr.open_dataset(nc[0])
+    sst = ds["sea_surface_temperature"]
+    sst = sst.isel(time=0) if "time" in sst.dims else sst
+    field = sst.values.astype("float64") - 273.15
+    if "quality_level" in ds:
+        q = ds["quality_level"]
+        qv = q.isel(time=0).values if "time" in q.dims else q.values
+        field = np.where(qv >= 4, field, np.nan)
+    return ds["lat"].values, ds["lon"].values, field
+
+
+def sentinel3_cdse(box, lats, lons, since_hours=30, skip=()):
+    """Same Sentinel-3 NRT passes, from the Copernicus Data Space Ecosystem. {} without an account."""
+    import urllib.parse
+
+    user, pw = os.environ.get("CDSE_USER"), os.environ.get("CDSE_PASS")
+    if not (user and pw):
+        print("[fresh] Copernicus Data Space: no account set (secrets CDSE_USER / CDSE_PASS), skipped")
+        return {}
+    token = _cdse_token(user, pw)
+    since = (dt.datetime.utcnow() - dt.timedelta(hours=since_hours)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    poly = (f"POLYGON(({box['lon_min']} {box['lat_min']},{box['lon_max']} {box['lat_min']},{box['lon_max']} {box['lat_max']},"
+            f"{box['lon_min']} {box['lat_max']},{box['lon_min']} {box['lat_min']}))")
+    out = {}
+    for kind, ptype in CDSE_TYPES.items():
+        if kind in skip:
+            continue
+        flt = (f"Collection/Name eq 'SENTINEL-3' and contains(Name,'{ptype}') and contains(Name,'_NR_') "
+               f"and OData.CSC.Intersects(area=geography'SRID=4326;{poly}') and ContentDate/Start gt {since}")
+        q = urllib.parse.urlencode({"$filter": flt, "$orderby": "ContentDate/Start desc", "$top": "4"})
+        try:
+            prods = json.loads(_get(f"{CDSE_CAT}?{q}", 90)).get("value", [])
+        except Exception as e:  # noqa: BLE001
+            print(f"[fresh] CDSE {kind}: search failed -> {e}")
+            continue
+        acc_sum = np.zeros((lats.size, lons.size)); acc_n = np.zeros_like(acc_sum); newest = None
+        for p in prods:
+            try:
+                base = f"{CDSE_DL}({p['Id']})/Nodes({p['Name']})/Nodes"
+                listing = json.loads(_cdse_get(base, token, 90))
+                names = [n["Name"] for n in listing.get("result", listing.get("value", []))]
+                wanted = (["chl_nn.nc", "geo_coordinates.nc"] if kind == "chl"
+                          else [n for n in names if n.endswith(".nc") and ("L2P" in n or "WST" in n.upper())][:1])
+                tmp = tempfile.mkdtemp()
+                files = {}
+                for w in wanted:
+                    path = os.path.join(tmp, w)
+                    with open(path, "wb") as f:
+                        f.write(_cdse_get(f"{base}({w})/$value", token))
+                    files[w] = path
+                la2, lo2, field = _read_s3(kind, files)
+                g = regrid(la2, lo2, field, lats, lons)
+                ok = np.isfinite(g)
+                acc_sum[ok] += g[ok]; acc_n[ok] += 1
+                newest = newest or p["ContentDate"]["Start"][:16]
+            except Exception as e:  # noqa: BLE001
+                print(f"[fresh] CDSE {kind}: {p.get('Name', '?')} -> {e}")
+        if acc_n.any():
+            with np.errstate(invalid="ignore"):
+                out[kind] = ((acc_sum / acc_n).astype("float32"), newest)
+            print(f"[fresh] CDSE Sentinel-3 {kind}: newest pass {newest} UTC")
+    return out
+
+
 # ------------------------------------------------------------------ main entry
 def apply(lats, lons, sst, chl, base_day, box):
     """Lay the freshest clear-sky observations over the L4 fields. Returns (sst, chl, info)."""
@@ -231,11 +330,18 @@ def apply(lats, lons, sst, chl, base_day, box):
                 break
             except Exception as e:  # noqa: BLE001
                 print(f"[fresh] {src['name']}: {e}")
+    got = {}
     try:
-        for kind, (f, when) in sentinel3(box, lats, lons).items():
-            layers.append((kind, f, when, "Sentinel-3 NRT"))
+        got = sentinel3(box, lats, lons)
+        for kind, (f, when) in got.items():
+            layers.append((kind, f, when, "Sentinel-3 NRT (EUMETSAT)"))
     except Exception as e:  # noqa: BLE001
-        print("[fresh] Sentinel-3:", e)
+        print("[fresh] Sentinel-3 EUMETSAT:", e)
+    try:   # the Copernicus Data Space fills in whatever EUMETSAT could not give
+        for kind, (f, when) in sentinel3_cdse(box, lats, lons, skip=tuple(got)).items():
+            layers.append((kind, f, when, "Sentinel-3 NRT (Copernicus)"))
+    except Exception as e:  # noqa: BLE001
+        print("[fresh] Sentinel-3 Copernicus Data Space:", e)
     for kind, f, when, name in layers:
         if kind == "sst":
             sst, share = merge(sst, f)

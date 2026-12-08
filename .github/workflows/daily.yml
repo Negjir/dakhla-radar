@@ -62,6 +62,8 @@ jobs:
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.CMEMS_PASS }}
           EUMETSAT_KEY: ${{ secrets.EUMETSAT_KEY }}
           EUMETSAT_SECRET: ${{ secrets.EUMETSAT_SECRET }}
+          CDSE_USER: ${{ secrets.CDSE_USER }}
+          CDSE_PASS: ${{ secrets.CDSE_PASS }}
         run: |
           SCRIPT=radar.py
           if [ "${{ github.event.inputs.mode }}" = "coastal" ]; then SCRIPT=coastal.py; fi
