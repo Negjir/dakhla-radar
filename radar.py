@@ -219,6 +219,9 @@ def add_fresh(lats, lons, sst, chl, data_day, box):
         import fresh
         sst, chl, info = fresh.apply(lats, lons, sst, chl, data_day, box)
         FRESH.update(info)
+        for k, lab in (("sst", "SST"), ("chl", "CHL")):   # show the newest picture in the page and message headers
+            if isinstance(info.get(k), dict):
+                SOURCES[lab] = f"{info[k]['source']} {info[k]['time'].replace('T', ' ')}"
     except Exception as e:  # noqa: BLE001
         print("[warn] fresh layer:", e)
     return sst, chl
@@ -559,7 +562,7 @@ def write_console_data(lats, lons, sst, chl, score, zones, data_day, demo, speci
     data = {"day": data_day, "made": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "demo": demo,
             "port": {**CFG["port"], "ar": CFG["port"].get("ar", "ميناء الداخلة"), "fr": CFG["port"].get("fr", "Port de Dakhla")},
             "range_nm": CFG.get("max_range_nm", 150), "fuel_l_per_nm": CFG.get("fuel_l_per_nm", 15),
-            "sources": {**SOURCES, **SOURCES_EXTRA}, "zones": zones, "conditions": cond, "species": species,
+            "sources": {**SOURCES, **SOURCES_EXTRA}, "fresh": FRESH, "drift": DRIFT, "zones": zones, "conditions": cond, "species": species,
             "grid": {"n": int(len(lats)), "m": int(len(lons)), "lat0": round(float(lats[0]), 4), "lon0": round(float(lons[0]), 4),
                      "cell": round(float(abs(lats[1] - lats[0])), 5), "score": pack(score, 99), "sst": pack(sst, 10), "chl": pack(chl_log, 100),
                      "depth": pack(DEPTH, 1) if DEPTH is not None else None}}
