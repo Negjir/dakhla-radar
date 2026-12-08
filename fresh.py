@@ -24,16 +24,18 @@ import numpy as np
 
 UA = {"User-Agent": "Mozilla/5.0 (dakhla-radar; +https://github.com/Negjir/dakhla-radar)"}
 
+# The NOAA West Coast node (pfeg) answers GitHub's servers faster than the central one: it goes first.
 FRESH_SST_ERDDAP = [
+    {"name": "NOAA VIIRS SST NRT", "base": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisVHNsstDaily"},
     {"name": "NOAA ACSPO L3S NRT", "base": "https://coastwatch.noaa.gov/erddap/griddap/noaacwLEOACSPOSSTL3SnrtCDaily"},
-    {"name": "NOAA ACSPO L3S NRT", "base": "https://coastwatch.noaa.gov/erddap/griddap/noaacwLEOACSPOSSTL3SnrtKDaily"},
 ]
 FRESH_CHL_ERDDAP = [
-    {"name": "NOAA VIIRS NRT 4km", "base": "https://coastwatch.noaa.gov/erddap/griddap/noaacwNPPN20VIIRSchlociDaily"},
+    {"name": "NOAA VIIRS CHL NRT", "base": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisVHNchlaDaily"},
+    {"name": "NOAA VIIRS CHL NRT", "base": "https://coastwatch.noaa.gov/erddap/griddap/noaacwNPPN20VIIRSchlociDaily"},
 ]
 
 
-def _get(url, timeout=180):
+def _get(url, timeout=90):
     import urllib.request
 
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
@@ -223,7 +225,7 @@ def apply(lats, lons, sst, chl, base_day, box):
                     f = f - 273.15
                 if used[:10] < base_day:
                     print(f"[fresh] {src['name']}: newest {used} is not newer than the base ({base_day}), skipped")
-                    break
+                    continue
                 layers.append((kind, regrid(la, lo, f, lats, lons), used, src["name"]))
                 print(f"[fresh] {src['name']}: {used}")
                 break
