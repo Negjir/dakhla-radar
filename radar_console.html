@@ -179,7 +179,7 @@ button,input{font:inherit;color:inherit}
     <canvas id="map" dir="ltr"></canvas>
     <div class="hud tl"><b id="hpt"></b><span id="hday"></span><span id="hsrc"></span></div>
     <div class="layers" id="layers">
-      <button data-v="score" aria-pressed="true">SCORE</button><button data-v="sst" aria-pressed="false">SST °C</button><button data-v="chl" aria-pressed="false">CHL</button><button data-v="depth" aria-pressed="false">DEPTH</button>
+      <button data-v="score" aria-pressed="true">SCORE</button><button data-v="sst" aria-pressed="false">SST °C</button><button data-v="chl" aria-pressed="false">CHL</button><button data-v="depth" aria-pressed="false">DEPTH</button><button data-v="kerala" aria-pressed="false">KERALA</button>
     </div>
     <button class="reset" id="reset" type="button">⟲ FIT</button>
     <div class="legend"><span id="lgt"></span><canvas id="lg" width="150" height="8"></canvas><div><span id="lg0"></span><span id="lg1"></span></div></div>
@@ -294,7 +294,7 @@ function trip(z){const b=boat(),h=z.km/b.s;return{min:Math.round(h*60),fuel:Math
 let P,G,NAN;
 function decode(p){
   const g=p.grid,N=g.n*g.m,f=(a,k)=>{const o=new Float32Array(N);for(let i=0;i<N;i++)o[i]=a&&a[i]!=null?a[i]/k:NaN;return o};
-  return {n:g.n,m:g.m,lat0:g.lat0,lon0:g.lon0,cell:g.cell,score:f(g.score,99),sst:f(g.sst,10),chl:g.chl?f(g.chl,100):null,depth:g.depth?f(g.depth,1):null,
+  return {n:g.n,m:g.m,lat0:g.lat0,lon0:g.lon0,cell:g.cell,score:f(g.score,99),sst:f(g.sst,10),chl:g.chl?f(g.chl,100):null,depth:g.depth?f(g.depth,1):null,kerala:g.kerala?f(g.kerala,99):null,
     cos:Math.cos(p.point.lat*Math.PI/180)};
 }
 const gx=(g,lon)=>(lon-g.lon0)/g.cell, gy=(g,lat)=>(g.lat0-lat)/g.cell;
@@ -334,7 +334,7 @@ const R={score:ramp([[0,[6,22,38]],[.25,[12,52,80]],[.5,[18,110,112]],[.72,[214,
  chl:ramp([[0,[8,20,60]],[.35,[20,90,110]],[.6,[40,170,90]],[.82,[190,220,60]],[1,[255,240,140]]]),
  depth:ramp([[0,[150,235,240]],[.25,[60,175,205]],[.55,[25,95,160]],[.8,[14,45,105]],[1,[6,16,48]]])};
 function range(){
-  if(layer==="score")return[0,1,v=>v,"%"];
+  if(layer==="score"||layer==="kerala")return[0,1,v=>v,"%"];
   if(layer==="depth"){if(!G.depth)return[0,1,v=>v,""];const v=[];for(const x of G.depth)if(!isNaN(x))v.push(x);v.sort((x,y)=>x-y);const hi=v[Math.floor(v.length*.98)]||100;return[0,hi,x=>Math.sqrt(Math.max(0,x)/hi)]}
   const a=layer==="sst"?G.sst:G.chl;if(!a)return[0,1,v=>v,""];
   const v=[];for(const x of a)if(!isNaN(x))v.push(x);v.sort((x,y)=>x-y);
@@ -345,7 +345,7 @@ function range(){
 let img;
 function raster(){
   const c=document.createElement("canvas");c.width=G.m;c.height=G.n;const x=c.getContext("2d"),d=x.createImageData(G.m,G.n);
-  const [lo,hi,nf]=range(),a=layer==="score"?G.score:layer==="sst"?G.sst:layer==="depth"?G.depth:G.chl,rp=R[layer];
+  const [lo,hi,nf]=range(),a=layer==="score"?G.score:layer==="kerala"?G.kerala:layer==="sst"?G.sst:layer==="depth"?G.depth:G.chl,rp=R[layer==="kerala"?"score":layer];
   for(let i=0;i<G.n*G.m;i++){const o=i*4,land=isNaN(G.sst[i]);
     if(land){d.data[o]=44;d.data[o+1]=38;d.data[o+2]=24;d.data[o+3]=255;continue}
     const v=a?a[i]:NaN;
@@ -354,8 +354,8 @@ function raster(){
   x.putImageData(d,0,0);img=c;
   // legend
   const lg=$("#lg").getContext("2d");for(let i=0;i<150;i++){const c3=rp(i/149);lg.fillStyle=`rgb(${c3.map(Math.round)})`;lg.fillRect(i,0,1,8)}
-  $("#lgt").textContent=layer==="score"?(spOn()?t("suitl")+" · "+spName(spOf(SP))+" · "+t(PER).replace(/^\S+\s/,""):t("score")):layer==="sst"?t("sstl"):layer==="depth"?t("depthl"):t("chll");
-  if(layer==="score"){$("#lg0").textContent=t("weak");$("#lg1").textContent=t("strong")}
+  $("#lgt").textContent=layer==="kerala"?"Kerala (INCOIS PFZ): SST + CHL fronts, same day":layer==="score"?(spOn()?t("suitl")+" · "+spName(spOf(SP))+" · "+t(PER).replace(/^\S+\s/,""):t("score")):layer==="sst"?t("sstl"):layer==="depth"?t("depthl"):t("chll");
+  if(layer==="score"||layer==="kerala"){$("#lg0").textContent=t("weak");$("#lg1").textContent=t("strong")}
   else if(layer==="depth"){$("#lg0").textContent="0 m";$("#lg1").textContent=Math.round(hi)+" m"}
   else if(layer==="sst"){$("#lg0").textContent=lo.toFixed(1)+"°";$("#lg1").textContent=hi.toFixed(1)+"°"}
   else{$("#lg0").textContent=a?(10**lo).toFixed(2):"—";$("#lg1").textContent=a?(10**hi).toFixed(1):"—"}
@@ -603,6 +603,7 @@ document.querySelectorAll("#layers button").forEach(b=>b.onclick=()=>{layer=b.da
 function select(i){PI=i;ZI=0;try{localStorage.setItem("rr_p",i)}catch(e){}P=DATA.points[i];G=decode(P);applySp();spPanel();
   $("#layers button[data-v=chl]").disabled=!G.chl;if(!G.chl&&layer==="chl")layer="score";
   $("#layers button[data-v=depth]").disabled=!G.depth;if(!G.depth&&layer==="depth")layer="score";
+  $("#layers button[data-v=kerala]").disabled=!G.kerala;if(!G.kerala&&layer==="kerala")layer="score";
   raster();contours();fit();header();side();conditions()}
 
 /* ---------- boot ---------- */

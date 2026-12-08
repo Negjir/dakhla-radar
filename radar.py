@@ -121,6 +121,7 @@ MAX_AGE_DAYS = CFG.get("max_data_age_days", 5)
 SOURCES = {}   # what was actually used today, shown in the message and page
 FRESH = {}     # newest clear-sky layers laid over the base maps (fresh.py)
 DRIFT = {}     # zone drift with the forecast currents (drift.py)
+KERALA = {}    # comparison layer: INCOIS-style SST + chlorophyll front matching (kerala.py)
 
 
 def erddap(src, day, box):
@@ -565,7 +566,10 @@ def write_console_data(lats, lons, sst, chl, score, zones, data_day, demo, speci
             "sources": {**SOURCES, **SOURCES_EXTRA}, "fresh": FRESH, "drift": DRIFT, "zones": zones, "conditions": cond, "species": species,
             "grid": {"n": int(len(lats)), "m": int(len(lons)), "lat0": round(float(lats[0]), 4), "lon0": round(float(lons[0]), 4),
                      "cell": round(float(abs(lats[1] - lats[0])), 5), "score": pack(score, 99), "sst": pack(sst, 10), "chl": pack(chl_log, 100),
-                     "depth": pack(DEPTH, 1) if DEPTH is not None else None}}
+                     "depth": pack(DEPTH, 1) if DEPTH is not None else None,
+                     "kerala": pack(KERALA["score"], 99) if KERALA.get("score") is not None else None},
+            "kerala": {"zones": KERALA.get("zones", []),
+                       "method": "INCOIS-style PFZ: SST front and chlorophyll front in the same place, same-day pictures"}}
     (OUT / "radar.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
@@ -623,6 +627,25 @@ def main():
                                      nm_between=nm_between, bearing=bearing))
         except Exception as e:  # noqa: BLE001
             print("[warn] drift:", e)
+    kz, kscore = [], None
+    try:   # "Kerala method" (INCOIS PFZ): SST front + chlorophyll front, same day only - kept for comparison
+        import kerala
+        kscore, why = kerala.build(lats, lons, sst, chl)
+        if kscore is None:
+            print("[kerala] skipped:", why)
+        else:
+            kz = kerala.zones(lats, lons, kscore, CFG["port"], nm_between, bearing, CFG.get("max_range_nm", 150))
+            if not a.demo and not a.date and kz:
+                try:
+                    import drift
+                    drift.apply(kz, box, seen_time(data_day), CFG["port"], CFG.get("vessel_speed_kn", 10),
+                                nm_between=nm_between, bearing=bearing)
+                except Exception as e:  # noqa: BLE001
+                    print("[warn] kerala drift:", e)
+            print("[kerala]", " · ".join(f"{z['id']} {z['lat']},{z['lon']} {z['confidence']}%" for z in kz))
+    except Exception as e:  # noqa: BLE001
+        print("[warn] kerala layer:", e)
+    KERALA.update(zones=kz, score=kscore)
     msg = message(zones, data_day)
     sp = None
     try:   # one model per species (sardine, sardinella, mackerel, horse mackerel), night and day
@@ -644,6 +667,10 @@ def main():
     with (OUT / "archive" / "zones_history.csv").open("a", encoding="utf-8") as f:
         for z in zones:
             f.write(f"{data_day},{z['id']},{z['lat']},{z['lon']},{z['confidence']},{z['distance_nm']}\n")
+    if KERALA.get("zones") and not a.demo:   # daily log of both methods, to compare them on real catches later
+        with (OUT / "archive" / "kerala_history.csv").open("a", encoding="utf-8") as f:
+            for z in KERALA["zones"]:
+                f.write(f"{data_day},{z['id']},{z['lat']},{z['lon']},{z['confidence']},{z['distance_nm']}\n")
     write_page(zones, msg, data_day, a.demo)
     write_console_data(lats, lons, sst, chl, score, zones, data_day, a.demo, sp)
     build_console()
