@@ -244,7 +244,22 @@ def _read_s3(kind, files):
         geo = xr.open_dataset(files["geo_coordinates.nc"])
         chl = xr.open_dataset(files["chl_nn.nc"])
         v = [x for x in chl.data_vars if "chl" in x.lower() and "err" not in x.lower()][0]
-        return geo["latitude"].values, geo["longitude"].values, 10 ** chl[v].values.astype("float64")
+        field = 10 ** chl[v].values.astype("float64")   # stored as log10(mg/m3)
+        if "wqsf.nc" in files:   # drop land, cloud, glint and failed retrievals (OLCI quality flags)
+            fl = xr.open_dataset(files["wqsf.nc"], mask_and_scale=False)
+            w = fl[[x for x in fl.data_vars if "wqsf" in x.lower()][0]]
+            masks = np.atleast_1d(w.attrs.get("flag_masks", []))
+            names = str(w.attrs.get("flag_meanings", "")).split()
+            bad = {"INVALID", "LAND", "CLOUD", "CLOUD_AMBIGUOUS", "CLOUD_MARGIN", "SNOW_ICE", "HIGHGLINT",
+                   "OCNN_FAIL", "COSMETIC", "SUSPECT", "AC_FAIL", "WHITECAPS", "ADJAC", "HIGHRW"}
+            m = np.uint64(0)
+            for n, k in zip(names, masks):
+                if n in bad:
+                    m |= np.uint64(k)
+            if m:
+                field = np.where((w.values.astype("uint64") & m) == 0, field, np.nan)
+        field = np.where((field > 0.01) & (field < 100), field, np.nan)
+        return geo["latitude"].values, geo["longitude"].values, field
     nc = [f for n, f in files.items() if "L2P" in n or "WST" in n.upper()] or list(files.values())
     ds = xr.open_dataset(nc[0])
     sst = ds["sea_surface_temperature"]
@@ -287,7 +302,7 @@ def sentinel3_cdse(box, lats, lons, since_hours=30, skip=()):
                 base = f"{CDSE_DL}({p['Id']})/Nodes({p['Name']})/Nodes"
                 listing = json.loads(_cdse_get(base, token, 90))
                 names = [n["Name"] for n in listing.get("result", listing.get("value", []))]
-                wanted = (["chl_nn.nc", "geo_coordinates.nc"] if kind == "chl"
+                wanted = (["chl_nn.nc", "geo_coordinates.nc", "wqsf.nc"] if kind == "chl"
                           else [n for n in names if n.endswith(".nc") and ("L2P" in n or "WST" in n.upper())][:1])
                 tmp = tempfile.mkdtemp()
                 files = {}
