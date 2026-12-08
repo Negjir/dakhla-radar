@@ -312,6 +312,7 @@ function applySp(){
   if(spOn()){const e=spOf(SP),pp=e.periods[PER]||e.periods.night;G.score=spGrid(pp.grid,SPD().stride||2);
     P.zones=pp.zones.map(z=>({...z,km:z.distance_nm,brg:z.bearing_deg,pct:z.suit,conf:slvl(z.suit),sp:e,per:PER,miss:pp.missing}))}
   else{G.score=G.score0;P.zones=P.base}
+  if(layer==="kerala"&&P.tab==="today"&&RAW&&RAW.kerala&&RAW.kerala.zones&&RAW.kerala.zones.length)P.zones=RAW.kerala.zones.map(zfix);
 }
 function spPanel(){
   const D=SPD(),sec=$("#spsec");sec.hidden=!(D&&P.tab==="today");if(sec.hidden)return;
@@ -599,7 +600,8 @@ function texts(){
   document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
 }
 document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("rr_l",L)}catch(e){}texts();header();side();conditions();raster();spPanel()});
-document.querySelectorAll("#layers button").forEach(b=>b.onclick=()=>{layer=b.dataset.v;document.querySelectorAll("#layers button").forEach(q=>q.setAttribute("aria-pressed",q===b));raster()});
+document.querySelectorAll("#layers button").forEach(b=>b.onclick=()=>{const was=layer;layer=b.dataset.v;document.querySelectorAll("#layers button").forEach(q=>q.setAttribute("aria-pressed",q===b));
+  if(was==="kerala"||layer==="kerala")spRefresh();else raster()});
 function select(i){PI=i;ZI=0;try{localStorage.setItem("rr_p",i)}catch(e){}P=DATA.points[i];G=decode(P);applySp();spPanel();
   $("#layers button[data-v=chl]").disabled=!G.chl;if(!G.chl&&layer==="chl")layer="score";
   $("#layers button[data-v=depth]").disabled=!G.depth;if(!G.depth&&layer==="depth")layer="score";

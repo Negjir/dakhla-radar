@@ -17,8 +17,16 @@ CUR_DATASETS = [
 KM_PER_DEG = 111.32
 
 
+_CACHE = {}
+
+
 def load_currents(box, t0, t1):
     import copernicusmarine as cm
+
+    c = _CACHE.get("ds")
+    if c is not None and c[1] <= t0 and c[2] >= t1:   # one download per run, reused for every zone list
+        return c[0], c[3]
+    t0, t1 = t0 - dt.timedelta(hours=2), t1 + dt.timedelta(hours=24)
 
     last = None
     for ds_id, label in CUR_DATASETS:
@@ -37,6 +45,7 @@ def load_currents(box, t0, t1):
                 ds = ds.isel(depth=0)
             ds = ds.load()
             print(f"[drift] currents: {ds_id} ({label}), {ds.sizes['time']} time steps")
+            _CACHE["ds"] = (ds, t0, t1, ds_id)
             return ds, ds_id
         except Exception as e:  # noqa: BLE001
             last = e

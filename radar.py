@@ -346,7 +346,7 @@ def confidence(j, i):
     front strength in degC/km + chlorophyll suitability, lowered when chlorophyll is missing. Capped at 95%."""
     if not SCORE_PARTS:
         return None
-    f = float(np.clip(SCORE_PARTS["front_abs"][j, i] / CFG.get("strong_front_c_per_km", 0.10), 0, 1))
+    f = float(np.tanh(SCORE_PARTS["front_abs"][j, i] / CFG.get("strong_front_c_per_km", 0.10) / 2.5))
     c = float(SCORE_PARTS["chl_ok"][j, i])
     q = 1.0 if SCORE_PARTS["has_chl"] else 0.85
     return round(min(0.95, (0.30 + 0.50 * f + 0.20 * c) * q) * 100)
@@ -653,6 +653,16 @@ def main():
         sp = species.build(lats, lons, sst, chl, DEPTH, data_day, box, a.demo, reports)
     except Exception as e:  # noqa: BLE001 - the general radar still publishes
         print("[warn] species layer:", e)
+    if sp and not a.demo and not a.date:   # species zones also move with the currents until arrival
+        try:
+            import drift
+            for e in sp.get("list", []):
+                for per in (e.get("periods") or {}).values():
+                    if per.get("zones"):
+                        drift.apply(per["zones"], box, seen_time(data_day), CFG["port"], CFG.get("vessel_speed_kn", 10),
+                                    nm_between=nm_between, bearing=bearing)
+        except Exception as e:  # noqa: BLE001
+            print("[warn] species drift:", e)
 
     OUT.mkdir(exist_ok=True)
     (OUT / "archive").mkdir(exist_ok=True)
