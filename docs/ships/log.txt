@@ -1,4 +1,4 @@
-[stac] 9 Sentinel-1 IW scenes 2026-12-06 → 2026-12-10
+[stac] 8 Sentinel-1 IW scenes 2026-12-07 → 2026-12-11
 [land] Copernicus_DSM_COG_10_N20_00_W018_00_DEM
 [land] Copernicus_DSM_COG_10_N20_00_W017_00_DEM
 [land] Copernicus_DSM_COG_10_N20_00_W016_00_DEM
@@ -17,11 +17,6 @@
 [land] Copernicus_DSM_COG_10_N24_00_W015_00_DEM
 [land] Copernicus_DSM_COG_10_N25_00_W015_00_DEM
 [land] Copernicus_DSM_COG_10_N26_00_W015_00_DEM
-[retry] https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd HTTP Error 502: Bad Gateway
-[retry] https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd HTTP Error 502: Bad Gateway
-[retry] https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd HTTP Error 502: Bad Gateway
-[retry] https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd HTTP Error 502: Bad Gateway
-[scene fail] S1C_IW_GRDH_1SDV_20261206T191235_20261206T191304_010658_015512 no answer from https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd
 [retry] https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd HTTP Error 502: Bad Gateway
 [retry] https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd HTTP Error 502: Bad Gateway
 [retry] https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd HTTP Error 502: Bad Gateway
