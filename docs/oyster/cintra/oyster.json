@@ -1,6 +1,6 @@
 {
- "day": "2026-12-11",
- "made": "2026-12-11 23:58 UTC",
+ "day": "2026-12-12",
+ "made": "2026-12-12 22:45 UTC",
  "demo": false,
  "box": [
   22.78,
@@ -51,7 +51,6 @@
   }
  ],
  "sst_days": [
-  "2026-11-11",
   "2026-11-12",
   "2026-11-13",
   "2026-11-14",
@@ -80,7 +79,8 @@
   "2026-12-07",
   "2026-12-08",
   "2026-12-09",
-  "2026-12-10"
+  "2026-12-10",
+  "2026-12-11"
  ],
  "chl_days": [
   "2026-11-13",
@@ -110,13 +110,14 @@
   "2026-12-07",
   "2026-12-08",
   "2026-12-09",
-  "2026-12-10"
+  "2026-12-10",
+  "2026-12-11"
  ],
- "sst_day": "2026-12-10",
- "chl_day": "2026-12-10",
+ "sst_day": "2026-12-11",
+ "chl_day": "2026-12-11",
  "s2": {
   "day": "2026-12-10",
-  "age": 1,
+  "age": 2,
   "ids": [
    "S2C_28QCL_20261210_0_L2A"
   ],
@@ -126,110 +127,110 @@
   ]
  },
  "wind": {
-  "t0": "2026-12-11T23:00",
+  "t0": "2026-12-12T22:00",
   "speed": [
+   10,
+   10,
+   9,
+   8,
+   8,
+   8,
+   9,
+   10,
+   10,
+   11,
+   11,
+   11,
+   9,
+   10,
+   10,
+   12,
+   11,
+   10,
+   10,
+   9,
+   7,
    6,
    7,
-   10,
-   13,
-   14,
-   15,
-   14,
-   14,
-   13,
-   14,
-   14,
-   13,
-   14,
-   16,
-   15,
-   14,
-   14,
-   12,
-   11,
+   7,
+   8,
+   8,
+   8,
+   8,
    9,
+   8,
+   8,
    8,
    9,
    10,
-   9,
-   9,
-   9,
-   9,
-   8,
-   8,
-   8,
-   9,
-   9,
-   10,
-   11,
-   11,
-   11,
-   12,
-   13,
-   13,
-   12,
-   11,
-   9,
    10,
    8,
+   10,
+   10,
+   9,
+   6,
+   3,
+   3,
+   9,
    8,
-   8,
-   8,
-   8
+   6,
+   6,
+   7,
+   7
   ],
   "dir": [
-   75,
-   115,
-   119,
-   116,
-   117,
-   118,
-   124,
-   125,
-   123,
-   118,
-   116,
-   116,
-   115,
-   117,
-   118,
-   111,
-   109,
-   101,
-   93,
-   83,
-   72,
-   70,
-   66,
-   67,
-   70,
-   73,
-   78,
-   77,
-   75,
-   75,
-   79,
-   83,
-   88,
-   94,
-   93,
-   94,
-   95,
-   95,
-   98,
-   98,
-   98,
-   92,
-   87,
-   83,
-   74,
-   75,
    84,
-   82
+   84,
+   81,
+   79,
+   75,
+   77,
+   82,
+   85,
+   90,
+   92,
+   94,
+   91,
+   86,
+   91,
+   88,
+   91,
+   100,
+   99,
+   96,
+   89,
+   75,
+   57,
+   50,
+   59,
+   62,
+   77,
+   91,
+   97,
+   94,
+   95,
+   102,
+   101,
+   102,
+   106,
+   110,
+   109,
+   119,
+   133,
+   150,
+   177,
+   206,
+   290,
+   299,
+   309,
+   340,
+   357,
+   360,
+   15
   ],
-  "now_kn": 6,
-  "max_kn": 16,
-  "dir_now": 75
+  "now_kn": 10,
+  "max_kn": 12,
+  "dir_now": 84
  },
  "sources": {
   "s2": "Sentinel-2 L2A (ESA Copernicus, Earth Search)",
@@ -255,10 +256,10 @@
      "fr": "Bonnes conditions de croissance : nourriture suffisante, température adaptée"
     }
    ],
-   "sst": 19.24,
-   "chl": 2.01,
-   "chl_normal": 2.33,
-   "chl_ratio": 0.86,
+   "sst": 18.4,
+   "chl": 1.76,
+   "chl_normal": 2.25,
+   "chl_ratio": 0.78,
    "s2": {
     "ndci": -0.056,
     "ndci_p90": -0.042,
@@ -266,7 +267,6 @@
     "px": 43288
    },
    "sst_series": [
-    22.08,
     22.38,
     22.06,
     21.56,
@@ -295,7 +295,8 @@
     19.25,
     19.34,
     19.39,
-    19.24
+    18.62,
+    18.4
    ],
    "chl_series": [
     4.28,
@@ -325,7 +326,8 @@
     2.52,
     2.47,
     2.05,
-    2.01
+    2.01,
+    1.76
    ]
   },
   {
@@ -344,10 +346,10 @@
      "fr": "Bonnes conditions de croissance : nourriture suffisante, température adaptée"
     }
    ],
-   "sst": 19.16,
-   "chl": 3.64,
-   "chl_normal": 2.52,
-   "chl_ratio": 1.44,
+   "sst": 18.63,
+   "chl": 2.41,
+   "chl_normal": 2.49,
+   "chl_ratio": 0.97,
    "s2": {
     "ndci": -0.065,
     "ndci_p90": -0.046,
@@ -355,7 +357,6 @@
     "px": 43272
    },
    "sst_series": [
-    22.02,
     22.32,
     21.79,
     21.6,
@@ -382,9 +383,10 @@
     19.83,
     19.4,
     19.33,
-    19.5,
-    19.44,
-    19.16
+    19.48,
+    19.4,
+    18.89,
+    18.63
    ],
    "chl_series": [
     5.13,
@@ -414,7 +416,8 @@
     3.93,
     2.57,
     2.84,
-    3.64
+    3.64,
+    2.41
    ]
   },
   {
@@ -433,10 +436,10 @@
      "fr": "Bonnes conditions de croissance : nourriture suffisante, température adaptée"
     }
    ],
-   "sst": 19.23,
-   "chl": 3.07,
-   "chl_normal": 2.52,
-   "chl_ratio": 1.22,
+   "sst": 18.71,
+   "chl": 2.3,
+   "chl_normal": 2.45,
+   "chl_ratio": 0.94,
    "s2": {
     "ndci": -0.087,
     "ndci_p90": -0.052,
@@ -444,7 +447,6 @@
     "px": 42032
    },
    "sst_series": [
-    22.01,
     22.36,
     21.78,
     21.7,
@@ -472,8 +474,9 @@
     19.4,
     19.32,
     19.45,
-    19.5,
-    19.23
+    19.49,
+    18.93,
+    18.71
    ],
    "chl_series": [
     5.89,
@@ -503,11 +506,12 @@
     2.99,
     3.35,
     2.7,
-    3.07
+    3.07,
+    2.3
    ]
   }
  ],
  "level": 0,
- "msg_ar": "🦪 مدار المحار · خليج سينترا · 2026-12-11\n\n🟢 شمال خليج سينترا: 19.2° · كلوروفيل 2.0 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟢 وسط خليج سينترا: 19.2° · كلوروفيل 3.6 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟢 جنوب خليج سينترا: 19.2° · كلوروفيل 3.1 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n\n💨 الرياح 48 ساعة: حتى 16 عقدة\n\n⚠️ الأقمار لا تقيس السموم. القرار الرسمي للجني والبيع: نشرات INRH وكتابة الدولة المكلفة بالصيد البحري.",
- "msg_fr": "🦪 Madar Huîtres · Baie de Cintra · 2026-12-11\n\n🟢 Cintra nord : 19.2° · chl 2.0 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟢 Cintra centre : 19.2° · chl 3.6 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟢 Cintra sud : 19.2° · chl 3.1 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n\n💨 Vent 48 h : jusqu'à 16 nœuds\n\n⚠️ Les satellites ne mesurent pas les toxines. Décision officielle de récolte et de vente : bulletins INRH / Pêche maritime."
+ "msg_ar": "🦪 مدار المحار · خليج سينترا · 2026-12-12\n\n🟢 شمال خليج سينترا: 18.4° · كلوروفيل 1.8 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟢 وسط خليج سينترا: 18.6° · كلوروفيل 2.4 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟢 جنوب خليج سينترا: 18.7° · كلوروفيل 2.3 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n\n💨 الرياح 48 ساعة: حتى 12 عقدة\n\n⚠️ الأقمار لا تقيس السموم. القرار الرسمي للجني والبيع: نشرات INRH وكتابة الدولة المكلفة بالصيد البحري.",
+ "msg_fr": "🦪 Madar Huîtres · Baie de Cintra · 2026-12-12\n\n🟢 Cintra nord : 18.4° · chl 1.8 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟢 Cintra centre : 18.6° · chl 2.4 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟢 Cintra sud : 18.7° · chl 2.3 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n\n💨 Vent 48 h : jusqu'à 12 nœuds\n\n⚠️ Les satellites ne mesurent pas les toxines. Décision officielle de récolte et de vente : bulletins INRH / Pêche maritime."
 }
