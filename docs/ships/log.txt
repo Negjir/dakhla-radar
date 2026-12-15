@@ -1,4 +1,4 @@
-[stac] 4 Sentinel-1 IW scenes 2026-12-10 → 2026-12-14
+[stac] 6 Sentinel-1 IW scenes 2026-12-11 → 2026-12-15
 [land] Copernicus_DSM_COG_10_N20_00_W018_00_DEM
 [land] Copernicus_DSM_COG_10_N20_00_W017_00_DEM
 [land] Copernicus_DSM_COG_10_N20_00_W016_00_DEM
@@ -17,9 +17,7 @@
 [land] Copernicus_DSM_COG_10_N24_00_W015_00_DEM
 [land] Copernicus_DSM_COG_10_N25_00_W015_00_DEM
 [land] Copernicus_DSM_COG_10_N26_00_W015_00_DEM
-[retry] https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd HTTP Error 502: Bad Gateway
-[retry] https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd HTTP Error 502: Bad Gateway
-[retry] https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd HTTP Error 502: Bad Gateway
-[retry] https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd HTTP Error 502: Bad Gateway
-[scene fail] S1D_IW_GRDH_1SDV_20261212T191247_20261212T191317_005876_00B54F no answer from https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd
-[done] 102 passes · 741 objects · 711 moving (vessels) · 30 fixed
+[scene] S1D_IW_GRDH_1SDV_20261212T191247_20261212T191317_005876_00B54F 2026-12-12T19:13: 0 bright objects on the sea · 6 s
+[scene] S1C_IW_GRDH_1SDV_20261213T190416_20261213T190445_010760_015895 2026-12-13T19:04: 4 bright objects on the sea · 17 s
+[scene] S1C_IW_GRDH_1SDV_20261214T071013_20261214T071036_010767_0158D9 2026-12-14T07:10: 0 bright objects on the sea · 1 s
+[done] 105 passes · 745 objects · 715 moving (vessels) · 30 fixed
