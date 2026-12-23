@@ -2,7 +2,7 @@
   "data_day": "2026-12-21",
   "demo": false,
   "reports_used": 0,
-  "seen_utc": "2026-12-22T11:22",
+  "seen_utc": "2026-12-22T23:36",
   "fresh": {
     "base_day": "2026-12-21",
     "chl": {
@@ -12,119 +12,119 @@
     },
     "sst": {
       "source": "Sentinel-3 NRT (Copernicus)",
-      "time": "2026-12-22T11:22",
-      "share": 0.71
+      "time": "2026-12-22T23:36",
+      "share": 0.44
     }
   },
   "drift": {
     "currents": "cmems_mod_glo_phy-cur_anfc_0.083deg_PT6H-i",
     "speed_kn": 10,
-    "computed_utc": "2026-12-22T20:05"
+    "computed_utc": "2026-12-23T11:37"
   },
   "zones": [
     {
       "id": "A",
+      "lat": 22.5,
+      "lon": -17.22,
+      "confidence": 69,
+      "distance_nm": 102,
+      "bearing_deg": 225,
+      "fuel_l": 3050,
+      "depth_m": 105,
+      "arrival": {
+        "lat": 22.3988,
+        "lon": -17.3096,
+        "moved_km": 14.6,
+        "moved_dir_deg": 219,
+        "hours_since_seen": 22.2,
+        "arrive_utc": "2026-12-23T21:49",
+        "valid_until_utc": "2026-12-24T09:49",
+        "distance_nm": 109,
+        "bearing_deg": 224
+      }
+    },
+    {
+      "id": "B",
       "lat": 21.78,
       "lon": -17.64,
-      "confidence": 74,
+      "confidence": 70,
       "distance_nm": 149,
       "bearing_deg": 220,
       "fuel_l": 4485,
       "depth_m": 1083,
       "arrival": {
-        "lat": 21.5266,
-        "lon": -17.756,
-        "moved_km": 30.7,
-        "moved_dir_deg": 203,
-        "hours_since_seen": 23.6,
-        "arrive_utc": "2026-12-23T10:59",
-        "valid_until_utc": "2026-12-23T22:59",
-        "distance_nm": 165,
+        "lat": 21.506,
+        "lon": -17.7394,
+        "moved_km": 32.2,
+        "moved_dir_deg": 199,
+        "hours_since_seen": 26.9,
+        "arrive_utc": "2026-12-24T02:31",
+        "valid_until_utc": "2026-12-24T14:31",
+        "distance_nm": 166,
         "bearing_deg": 218
       }
     },
     {
-      "id": "B",
+      "id": "C",
       "lat": 25.8,
       "lon": -14.85,
-      "confidence": 76,
+      "confidence": 77,
       "distance_nm": 139,
       "bearing_deg": 25,
       "fuel_l": 4160,
       "depth_m": 92,
       "arrival": {
-        "lat": 25.5569,
-        "lon": -15.0551,
-        "moved_km": 34.0,
-        "moved_dir_deg": 217,
-        "hours_since_seen": 22.6,
-        "arrive_utc": "2026-12-23T09:59",
-        "valid_until_utc": "2026-12-23T21:59",
+        "lat": 25.5513,
+        "lon": -15.0442,
+        "moved_km": 33.9,
+        "moved_dir_deg": 215,
+        "hours_since_seen": 25.9,
+        "arrive_utc": "2026-12-24T01:31",
+        "valid_until_utc": "2026-12-24T13:31",
         "distance_nm": 121,
         "bearing_deg": 23
       }
     },
     {
-      "id": "C",
-      "lat": 22.47,
-      "lon": -17.37,
-      "confidence": 69,
-      "distance_nm": 109,
-      "bearing_deg": 227,
-      "fuel_l": 3266,
-      "depth_m": 916,
-      "arrival": {
-        "lat": 22.3848,
-        "lon": -17.4329,
-        "moved_km": 11.5,
-        "moved_dir_deg": 214,
-        "hours_since_seen": 19.6,
-        "arrive_utc": "2026-12-23T06:59",
-        "valid_until_utc": "2026-12-23T18:59",
-        "distance_nm": 115,
-        "bearing_deg": 227
-      }
-    },
-    {
       "id": "D",
-      "lat": 25.29,
-      "lon": -15.3,
-      "confidence": 65,
-      "distance_nm": 101,
-      "bearing_deg": 20,
-      "fuel_l": 3031,
-      "depth_m": 77,
+      "lat": 25.2,
+      "lon": -16.29,
+      "confidence": 63,
+      "distance_nm": 92,
+      "bearing_deg": 348,
+      "fuel_l": 2757,
+      "depth_m": 632,
       "arrival": {
-        "lat": 25.1746,
-        "lon": -15.466,
-        "moved_km": 21.1,
-        "moved_dir_deg": 232,
-        "hours_since_seen": 18.8,
-        "arrive_utc": "2026-12-23T06:11",
-        "valid_until_utc": "2026-12-23T18:11",
-        "distance_nm": 92,
-        "bearing_deg": 16
+        "lat": 25.1337,
+        "lon": -16.3949,
+        "moved_km": 12.9,
+        "moved_dir_deg": 235,
+        "hours_since_seen": 21.2,
+        "arrive_utc": "2026-12-23T20:49",
+        "valid_until_utc": "2026-12-24T08:49",
+        "distance_nm": 89,
+        "bearing_deg": 343
       }
     },
     {
       "id": "E",
-      "lat": 22.98,
-      "lon": -16.77,
-      "confidence": 65,
-      "distance_nm": 64,
-      "bearing_deg": 227,
-      "fuel_l": 1911,
-      "depth_m": 50,
+      "lat": 25.53,
+      "lon": -15.72,
+      "confidence": 64,
+      "distance_nm": 110,
+      "bearing_deg": 6,
+      "fuel_l": 3302,
+      "depth_m": 161,
       "arrival": {
-        "lat": 22.9184,
-        "lon": -16.8081,
-        "moved_km": 7.9,
-        "moved_dir_deg": 210,
-        "hours_since_seen": 15.1,
-        "arrive_utc": "2026-12-23T02:29",
-        "valid_until_utc": "2026-12-23T14:29",
-        "distance_nm": 68,
-        "bearing_deg": 226
+        "lat": 25.5422,
+        "lon": -15.9017,
+        "moved_km": 18.3,
+        "moved_dir_deg": 274,
+        "hours_since_seen": 23.0,
+        "arrive_utc": "2026-12-23T22:37",
+        "valid_until_utc": "2026-12-24T10:37",
+        "distance_nm": 110,
+        "bearing_deg": 1
       }
     }
   ]
