@@ -1,4 +1,4 @@
-[stac] 6 Sentinel-1 IW scenes 2026-12-20 → 2026-12-24
+[stac] 5 Sentinel-1 IW scenes 2026-12-21 → 2026-12-25
 [land] Copernicus_DSM_COG_10_N20_00_W018_00_DEM
 [land] Copernicus_DSM_COG_10_N20_00_W017_00_DEM
 [land] Copernicus_DSM_COG_10_N20_00_W016_00_DEM
@@ -17,4 +17,5 @@
 [land] Copernicus_DSM_COG_10_N24_00_W015_00_DEM
 [land] Copernicus_DSM_COG_10_N25_00_W015_00_DEM
 [land] Copernicus_DSM_COG_10_N26_00_W015_00_DEM
-[done] 123 passes · 837 objects · 784 moving (vessels) · 53 fixed
+[scene] S1D_IW_GRDH_1SDV_20261224T191247_20261224T191316_006051_00BB64 2026-12-24T19:13: 0 bright objects on the sea · 5 s
+[done] 124 passes · 837 objects · 784 moving (vessels) · 53 fixed
