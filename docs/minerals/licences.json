@@ -1,0 +1,6 @@
+{
+  "registry": "https://dmcm.mem.gov.ma",
+  "source": "Cadastre minier numérique du Maroc (MTEDD) + direction régionale des mines",
+  "note": "Fill per site: 'checked' (date of an official check of the whole box), 'titles' (polygons [[lat,lon],...] with status active|lapsed|pending, type AE|PR|LE, holder, number, substance, granted, expires) and/or 'targets' {T4:{status,note,source}}. A target inside no title in a checked site counts as free.",
+  "sites": {}
+}

@@ -138,12 +138,67 @@ details[open] summary::after{content:"−"}
 @keyframes settle{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .trow{animation:settle .5s cubic-bezier(.2,.7,.2,1) both}
 
+
+/* ---------- mining titles (licences) + inspector card ---------- */
+:root{--free:#7fc2a6;--lapsed:#e0a43a;--active:#d0644b;--pending:#6f9be0;--unknown:#6f877c}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;line-height:1;padding:4px 8px 4px 7px;border-radius:20px;border:1px solid currentColor;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip.free{color:var(--free)}.chip.lapsed{color:var(--lapsed)}.chip.active{color:var(--active)}.chip.pending{color:var(--pending)}.chip.unknown{color:var(--unknown)}
+.chip.solid{color:var(--malachite)!important;border:0;font-weight:600;padding:5px 10px 5px 9px}
+.chip.solid::before{background:var(--malachite);opacity:.55}
+.chip.solid.free{background:var(--free)}.chip.solid.lapsed{background:var(--lapsed)}.chip.solid.active{background:var(--active)}.chip.solid.pending{background:var(--pending)}.chip.solid.unknown{background:var(--sage-2)}
+.trow .lc{display:block;margin-top:2px}
+.lic .tally{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 10px}
+.lic .tally div{border:1px solid var(--rule);border-radius:3px;padding:8px 4px 7px;text-align:center}
+.lic .tally b{display:block;font:400 22px/1 var(--title-lat)}
+.lic .tally span{display:block;margin-top:5px;font-size:10.5px;color:var(--sage-2);line-height:1.25}
+.lic p{margin:0;color:var(--sage);font-size:13.5px;line-height:1.7}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 12px;font-size:12.5px;font-weight:500;text-decoration:none;border:1px solid var(--rule-2);color:var(--ivory);background:none;border-radius:2px;cursor:pointer;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--gold);background:rgba(203,163,92,.08)}
+.btn.pri{border-color:var(--gold);color:var(--gold-2)}
+.btn.pri:hover{background:var(--gold);color:var(--malachite)}
+.card{position:absolute;z-index:7;bottom:84px;inset-inline-end:20px;width:318px;max-height:calc(100% - 210px);overflow:auto;background:rgba(10,25,22,.95);border:1px solid var(--rule-2);border-top:2px solid var(--gold);border-radius:3px;box-shadow:0 18px 50px rgba(0,0,0,.45);backdrop-filter:blur(8px);padding:16px 18px 18px;animation:settle .28s cubic-bezier(.2,.7,.2,1) both;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.card[hidden]{display:none}
+.card .x{position:absolute;top:8px;inset-inline-end:8px;width:32px;height:32px;border:0;background:none;color:var(--sage);font-size:20px;cursor:pointer;border-radius:2px}
+.card .x:hover{color:var(--ivory);background:rgba(255,255,255,.05)}
+.card .kick{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+[dir="rtl"] .card .kick{letter-spacing:0}
+.card h3{margin:4px 0 2px;font:400 26px/1.15 var(--title-lat);color:var(--ivory)}
+[dir="rtl"] .card h3{font-family:var(--title-ar);font-weight:700}
+.card .co{font-size:12.5px;color:var(--sage);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .kv{display:grid;grid-template-columns:auto 1fr;gap:0 12px;margin:12px 0 0;font-size:12.5px}
+.card .kv dt{color:var(--sage-2);padding:6px 0;border-top:1px solid rgba(44,82,72,.6)}
+.card .kv dd{margin:0;padding:6px 0;border-top:1px solid rgba(44,82,72,.6);text-align:end;color:var(--ivory)}
+.card .lbox{margin-top:14px;padding:12px;border:1px solid var(--rule);border-radius:3px;background:rgba(18,45,39,.55)}
+.card .lbox .lh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:var(--sage)}
+.card .lbox p{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--sage)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px}
+.seg button{border:1px solid var(--rule);background:none;color:var(--sage);font-size:11px;padding:7px 2px;min-height:34px;border-radius:2px;cursor:pointer;line-height:1.2}
+.seg button:hover{color:var(--ivory)}
+.seg button[aria-pressed="true"].free{background:var(--free);border-color:var(--free);color:var(--malachite);font-weight:600}
+.seg button[aria-pressed="true"].lapsed{background:var(--lapsed);border-color:var(--lapsed);color:var(--malachite);font-weight:600}
+.seg button[aria-pressed="true"].active{background:var(--active);border-color:var(--active);color:var(--malachite);font-weight:600}
+.seg button[aria-pressed="true"].pending{background:var(--pending);border-color:var(--pending);color:var(--malachite);font-weight:600}
+.note{width:100%;margin-top:8px;min-height:36px;padding:8px 10px;font:inherit;font-size:12.5px;color:var(--ivory);background:rgba(12,31,27,.8);border:1px solid var(--rule);border-radius:2px}
+.note:focus{outline:none;border-color:var(--gold)}
+.readout{position:absolute;z-index:5;bottom:22px;left:50%;transform:translateX(-50%);font-size:11.5px;color:var(--sage);background:rgba(12,31,27,.8);border:1px solid var(--rule);border-radius:3px;padding:4px 10px;direction:ltr;white-space:nowrap;pointer-events:none;margin-bottom:34px}
+.legend .lh2{margin-top:8px;padding-top:7px;border-top:1px solid var(--rule);font-size:11.5px;line-height:1.5}
+.legend .lh2 b{color:var(--gold-2);font-weight:500}
+@media (max-width:980px){
+  .card{top:auto;bottom:10px;inset-inline:10px;width:auto;max-height:68%}
+  .layers{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .layers::-webkit-scrollbar{display:none}
+  .readout{display:none}
+}
+
 @media (max-width:980px){
   .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 64vh auto}
   .plate,.dossier{min-width:0}
   .hd{flex-wrap:wrap;gap:12px 18px;padding:12px 16px}
   .sites{order:3;flex-basis:100%}
-  .hd-end{margin-inline-start:auto}
+  .hd-end{margin-inline-start:0;flex-basis:100%;flex-wrap:wrap;gap:8px 16px;min-width:0}
+  html,body{overflow-x:hidden}
   .plate{border-inline-end:0;border-bottom:1px solid var(--rule)}
   .layers{top:10px;inset-inline-start:10px;max-width:calc(100% - 20px)}
   .reveal{display:none}
@@ -184,11 +239,14 @@ details[open] summary::after{content:"−"}
     <div class="legend" id="legend"></div>
     <div class="zoom"><button id="zin" aria-label="zoom in">+</button><button id="zout" aria-label="zoom out">−</button></div>
     <div class="tip" id="tip"></div>
+    <div class="readout" id="readout"></div>
+    <div class="card" id="card" hidden></div>
   </main>
 
   <aside class="dossier" id="dossier">
     <section class="head" id="head"></section>
     <section class="blind" id="blind"></section>
+    <section class="lic" id="lic"></section>
     <section class="blind" id="struct"></section>
     <section class="blind" id="emit"></section>
     <section><h2 class="title" id="tTitle"></h2><ol class="tlist" id="targets"></ol></section>
@@ -201,8 +259,20 @@ details[open] summary::after{content:"−"}
 <script>
 const DATA = /*__DATA__*/null;
 const T = {
-  ar:{dir:"rtl",wm:"المعادن",proof:h=>`الاختبار الأعمى: <b class="num">${h}</b>`,
-    layers:{score:"نقاط مدار",truecolor:"صورة حقيقية",ratios:"تركيب المؤشرات",clay:"الطين",iron:"أكاسيد الحديد",ree:"العناصر النادرة (تجريبي)",struct:"البنيات: صدوع وحلقات",emit:"EMIT: المعادن (NASA)"},
+  ar:{dir:"rtl",wm:"المعادن",lic:{layer:"الرخص المنجمية",title:"الرخص المنجمية",
+      st:{free:"حرة",lapsed:"رخصة سقطت",active:"رخصة سارية",pending:"طلب قيد الدراسة",unknown:"غير متحقق"},
+      stLong:{free:"لا توجد رخصة على هذا الموقع",lapsed:"كانت عليه رخصة ثم أُلغيت أو انتهت: فرصة",active:"عليه رخصة سارية لشركة أخرى",pending:"عليه طلب رخصة قيد الدراسة",unknown:"لم يُتحقق منه في السجل المنجمي بعد"},
+      types:{AE:"رخصة استكشاف",PR:"رخصة بحث",LE:"رخصة استغلال"},
+      p:"قبل أي خطوة ميدانية: هل الهدف حر، أم عليه رخصة، أم كانت عليه رخصة وسقطت؟ المرجع الرسمي هو السجل المنجمي الرقمي لوزارة الانتقال الطاقي، ويُؤكَّد كتابياً لدى المديرية الجهوية للمعادن.",
+      checked:d=>`آخر تحقق للمنطقة: <span class="num">${d}</span>`,never:"لم يُسجَّل أي تحقق رسمي لهذه المنطقة بعد.",
+      open:"السجل المنجمي الرسمي",export:"تصدير التحققات",local:n=>`<b class="num">${n}</b> تحقق محفوظ في هذا المتصفح. صدّره وأرسله ليُضاف للجميع.`,
+      holder:"صاحب الرخصة",type:"النوع",num:"الرقم",dates:"المدة",substance:"المادة",src:"المصدر",yours:"تحققك",
+      setSt:"سجّل نتيجة تحققك",note:"رقم الرخصة، صاحبها، تاريخها…",verify:"تحقق في السجل",gmaps:"Google Maps",
+      copiedCo:"نُسخت الإحداثيات: الصقها في بحث السجل",probe:"نقطة على الخريطة",inTitle:"داخل رخصة مسجلة",noTitle:"لا توجد رخصة مسجلة في مدار عند هذه النقطة",
+      nearest:(t,d)=>`أقرب هدف: <b>${t}</b> على <span class="num">${d}</span> كم`,target:"هدف",rank:"الترتيب",area:"المساحة",rel:"القوة",emit:"EMIT",struct:"البنية",
+      hint:"<b>اضغط</b> على أي نقطة في الخريطة لمعرفة وضعيتها"},
+    proof:h=>`الاختبار الأعمى: <b class="num">${h}</b>`,
+    layers:{score:"نقاط مدار",truecolor:"صورة حقيقية",ratios:"تركيب المؤشرات",clay:"الطين",iron:"أكاسيد الحديد",ree:"العناصر النادرة (تجريبي)",struct:"البنيات: صدوع وحلقات",emit:"EMIT: المعادن (NASA)",lic:"الرخص المنجمية"},
     emT:"المعادن كما يراها EMIT (NASA)",emP:(c,n)=>`مقياس طيفي على محطة الفضاء الدولية يرى أكثر من 280 لوناً للصخر، ويحدد المعدن من شكل طيفه. صُوّر <b class="num">${c}%</b> من المنطقة في <b class="num">${n}</b> مرور. المناطق الرمادية لم يصورها EMIT بعد.`,emOn:"أهداف مدار التي يتركّز تحتها معدن أكثر من محيطها (×1.5 على الأقل)",emFe:"أكاسيد الحديد (تغطي سطح الصحراء كله تقريباً، لذلك تُقرأ منفصلة)",emNc:"خارج تغطية EMIT",emNone:"لا معدن واضح",
     fam:{copper:"معادن النحاس (ملاكيت، أزوريت)",ree:"عناصر نادرة (نيوديميوم)",serpentine:"سربنتين وتالك",alunite:"ألونيت",kaolinite:"كاولينيت",pyrophyllite:"بيروفيليت",muscovite:"مسكوفيت وسيريسيت",montmorillonite:"مونتموريلونيت",chlorite:"كلوريت وأكتينوليت",epidote:"إبيدوت",carbonate:"كربونات",gypsum:"جبس وكبريتات",jarosite:"جاروسيت",hematite:"هيماتيت",goethite:"غوثيت",iron_oxide:"أكاسيد حديد",clay:"طين",mafic:"معادن قاعدية (بيروكسين، أوليفين)"},
     stT:"البنيات الجيولوجية",stP:(n,az,l)=>`الصدوع والكسور تحمل المياه الساخنة التي تترك المعادن، والكربوناتيت يصعد على شكل حلقات. من نموذج الارتفاع (30 م): <b>${l} كم</b> من الخطوط البنيوية، اتجاهها الغالب <b class="num">${az}°</b>، و<b>${n}</b> بنية دائرية.`,
@@ -223,8 +293,20 @@ const T = {
     limits:`<ul><li>مدار يقلّص مساحة البحث، ولا يثبت وجود المعدن. العينات والحفر هي التي تقرر.</li><li>المناجم المستغلة تظهر جزئياً بسبب حفرها ونفاياتها.</li><li>الكثبان والورنيش الصحراوي قد يخفيان البصمة.</li><li>الإحداثيات المعروفة من مصادر عامة، وقد تبعد مئات الأمتار.</li></ul>`,
     scenes:"الصور المستعملة",profile:{alteration:"نموذج التغيّر الحراري: طين وأكاسيد حديد",iron:"نموذج خام الحديد: حديد ثلاثي وثنائي",carbonatite:"نموذج الكربوناتيت: حديد وعناصر نادرة (تجريبي)"},
     rgb:["أحمر: طين","أخضر: أكاسيد الحديد","أزرق: حديد ثنائي"],low:"ضعيف",high:"قوي",known:"الموقع المعروف",tc:"Sentinel-2، ألوان حقيقية"},
-  fr:{dir:"ltr",wm:"Minerals",proof:h=>`Test à l'aveugle : <b class="num">${h}</b>`,
-    layers:{score:"Score Madar",truecolor:"Couleurs réelles",ratios:"Composite d'indices",clay:"Argiles",iron:"Oxydes de fer",ree:"Terres rares (expérimental)",struct:"Structures : failles et anneaux",emit:"EMIT : minéraux (NASA)"},
+  fr:{dir:"ltr",wm:"Minerals",lic:{layer:"Titres miniers",title:"Titres miniers",
+      st:{free:"Libre",lapsed:"Titre caduc",active:"Titre en vigueur",pending:"Demande en cours",unknown:"Non vérifié"},
+      stLong:{free:"Aucun titre sur ce site",lapsed:"Titre révoqué, renoncé ou expiré : opportunité",active:"Titre en vigueur détenu par un tiers",pending:"Demande de titre en instruction",unknown:"Pas encore vérifié au cadastre minier"},
+      types:{AE:"Autorisation d'exploration",PR:"Permis de recherche",LE:"Licence d'exploitation"},
+      p:"Avant tout travail de terrain : la cible est-elle libre, sous titre, ou d'anciens titres y sont-ils tombés ? La référence est le cadastre minier numérique du ministère de la Transition énergétique, à confirmer par écrit auprès de la direction régionale des mines.",
+      checked:d=>`Dernière vérification de la zone : <span class="num">${d}</span>`,never:"Aucune vérification officielle enregistrée pour cette zone.",
+      open:"Cadastre minier officiel",export:"Exporter les vérifications",local:n=>`<b class="num">${n}</b> vérification(s) enregistrée(s) dans ce navigateur. Exportez-les pour les partager.`,
+      holder:"Titulaire",type:"Type",num:"Numéro",dates:"Validité",substance:"Substance",src:"Source",yours:"Votre vérification",
+      setSt:"Enregistrer le résultat",note:"N° du titre, titulaire, date…",verify:"Vérifier au cadastre",gmaps:"Google Maps",
+      copiedCo:"Coordonnées copiées : collez-les dans la recherche du cadastre",probe:"Point sur la carte",inTitle:"Dans un titre enregistré",noTitle:"Aucun titre enregistré dans Madar à ce point",
+      nearest:(t,d)=>`Cible la plus proche : <b>${t}</b> à <span class="num">${d}</span> km`,target:"Cible",rank:"Rang",area:"Surface",rel:"Force",emit:"EMIT",struct:"Structure",
+      hint:"<b>Cliquez</b> n'importe où sur la carte pour voir son statut"},
+    proof:h=>`Test à l'aveugle : <b class="num">${h}</b>`,
+    layers:{score:"Score Madar",truecolor:"Couleurs réelles",ratios:"Composite d'indices",clay:"Argiles",iron:"Oxydes de fer",ree:"Terres rares (expérimental)",struct:"Structures : failles et anneaux",emit:"EMIT : minéraux (NASA)",lic:"Titres miniers"},
     emT:"Les minéraux vus par EMIT (NASA)",emP:(c,n)=>`Un spectromètre imageur à bord de la Station spatiale lit plus de 280 couleurs de la roche et nomme le minéral d'après la forme de son spectre. <b class="num">${c} %</b> de la zone imagée en <b class="num">${n}</b> passage(s). Les zones grises ne sont pas encore couvertes.`,emOn:"Cibles Madar où un minéral est plus concentré qu'alentour (×1,5 au moins)",emFe:"Oxydes de fer (ils couvrent presque toute la surface du désert, d'où une lecture à part)",emNc:"hors couverture EMIT",emNone:"pas de minéral net",
     fam:{copper:"Minéraux de cuivre (malachite, azurite)",ree:"Terres rares (néodyme)",serpentine:"Serpentine et talc",alunite:"Alunite",kaolinite:"Kaolinite",pyrophyllite:"Pyrophyllite",muscovite:"Muscovite / séricite",montmorillonite:"Montmorillonite",chlorite:"Chlorite / actinote",epidote:"Épidote",carbonate:"Carbonates",gypsum:"Gypse / sulfates",jarosite:"Jarosite",hematite:"Hématite",goethite:"Goethite",iron_oxide:"Oxydes de fer",clay:"Argiles",mafic:"Minéraux mafiques (pyroxène, olivine)"},
     stT:"Structures géologiques",stP:(n,az,l)=>`Les failles et fractures portent les fluides chauds qui déposent les métaux ; les carbonatites montent en anneaux. D'après le MNT (30 m) : <b>${l} km</b> de linéaments, direction dominante <b class="num">${az}°</b>, <b>${n}</b> structure(s) annulaire(s).`,
@@ -245,8 +327,20 @@ const T = {
     limits:`<ul><li>Madar réduit la zone de recherche ; il ne prouve pas un gisement. Échantillonnage et forage décident.</li><li>Les mines actives ressortent en partie à cause de leurs fosses et haldes.</li><li>Dunes et patine désertique peuvent masquer la signature.</li><li>Coordonnées de référence issues de sources publiques, à quelques centaines de mètres près.</li></ul>`,
     scenes:"Images utilisées",profile:{alteration:"Modèle altération hydrothermale : argiles et oxydes de fer",iron:"Modèle minerai de fer : fer ferrique et ferreux",carbonatite:"Modèle carbonatite : fer et terres rares (expérimental)"},
     rgb:["Rouge : argiles","Vert : oxydes de fer","Bleu : fer ferreux"],low:"faible",high:"fort",known:"Site connu",tc:"Sentinel-2, couleurs réelles"},
-  en:{dir:"ltr",wm:"Minerals",proof:h=>`Blind test: <b class="num">${h}</b>`,
-    layers:{score:"Madar score",truecolor:"True colour",ratios:"Index composite",clay:"Clay",iron:"Iron oxide",ree:"Rare earths (experimental)",struct:"Structure: faults and rings",emit:"EMIT: minerals (NASA)"},
+  en:{dir:"ltr",wm:"Minerals",lic:{layer:"Mining titles",title:"Mining titles",
+      st:{free:"Free",lapsed:"Lapsed title",active:"Active title",pending:"Application pending",unknown:"Not checked"},
+      stLong:{free:"No title on this site",lapsed:"A title was revoked, renounced or expired here: opportunity",active:"Active title held by a third party",pending:"A title application is under review",unknown:"Not yet checked in the mining cadastre"},
+      types:{AE:"Exploration authorisation",PR:"Research permit",LE:"Mining licence"},
+      p:"Before any field work: is the target free, under title, or did an earlier title lapse there? The reference is the digital mining cadastre of the Ministry of Energy Transition, confirmed in writing with the regional mines directorate.",
+      checked:d=>`Area last checked: <span class="num">${d}</span>`,never:"No official check recorded for this area yet.",
+      open:"Official mining cadastre",export:"Export checks",local:n=>`<b class="num">${n}</b> check(s) saved in this browser. Export them to share.`,
+      holder:"Holder",type:"Type",num:"Number",dates:"Validity",substance:"Substance",src:"Source",yours:"Your check",
+      setSt:"Record your result",note:"Title number, holder, date…",verify:"Check in cadastre",gmaps:"Google Maps",
+      copiedCo:"Coordinates copied: paste them into the cadastre search",probe:"Point on the map",inTitle:"Inside a recorded title",noTitle:"No title recorded in Madar at this point",
+      nearest:(t,d)=>`Nearest target: <b>${t}</b>, <span class="num">${d}</span> km`,target:"Target",rank:"Rank",area:"Area",rel:"Strength",emit:"EMIT",struct:"Structure",
+      hint:"<b>Click</b> anywhere on the map to see its status"},
+    proof:h=>`Blind test: <b class="num">${h}</b>`,
+    layers:{score:"Madar score",truecolor:"True colour",ratios:"Index composite",clay:"Clay",iron:"Iron oxide",ree:"Rare earths (experimental)",struct:"Structure: faults and rings",emit:"EMIT: minerals (NASA)",lic:"Mining titles"},
     emT:"Minerals as EMIT sees them (NASA)",emP:(c,n)=>`An imaging spectrometer on the Space Station reads more than 280 colours of the rock and names the mineral from the shape of its spectrum. <b class="num">${c}%</b> of the area imaged in <b class="num">${n}</b> pass(es). Grey areas are not covered yet.`,emOn:"Madar targets where a mineral is more concentrated than around them (at least ×1.5)",emFe:"Iron oxides (they coat almost the whole desert surface, so they are read apart)",emNc:"outside EMIT coverage",emNone:"no clear mineral",
     fam:{copper:"Copper minerals (malachite, azurite)",ree:"Rare earths (neodymium)",serpentine:"Serpentine and talc",alunite:"Alunite",kaolinite:"Kaolinite",pyrophyllite:"Pyrophyllite",muscovite:"Muscovite / sericite",montmorillonite:"Montmorillonite",chlorite:"Chlorite / actinolite",epidote:"Epidote",carbonate:"Carbonates",gypsum:"Gypsum / sulfates",jarosite:"Jarosite",hematite:"Hematite",goethite:"Goethite",iron_oxide:"Iron oxides",clay:"Clays",mafic:"Mafic minerals (pyroxene, olivine)"},
     stT:"Geological structure",stP:(n,az,l)=>`Faults and fractures carry the hot fluids that leave metals; carbonatites rise as rings. From the terrain model (30 m): <b>${l} km</b> of lineaments, dominant direction <b class="num">${az}°</b>, <b>${n}</b> ring structure(s).`,
@@ -354,10 +448,11 @@ function draw(){
   const base = img(s.images["truecolor.jpg"]);
   if (layer === "ratios" || layer === "struct"){ const r = img(s.images[layer + ".jpg"]); r.complete && cx.drawImage(r, x0, y0, x1-x0, y1-y0); }
   else {
-    if (base.complete){ cx.globalAlpha = layer === "truecolor" ? 1 : .55; cx.drawImage(base, x0, y0, x1-x0, y1-y0); cx.globalAlpha = 1; }
-    if (layer !== "truecolor"){ const o = img(s.images[layer + ".png"]); o.complete && cx.drawImage(o, x0, y0, x1-x0, y1-y0); }
+    if (base.complete){ cx.globalAlpha = layer === "truecolor" ? 1 : layer === "lic" ? .42 : .55; cx.drawImage(base, x0, y0, x1-x0, y1-y0); cx.globalAlpha = 1; }
+    if (layer !== "truecolor" && layer !== "lic"){ const o = img(s.images[layer + ".png"]); o.complete && cx.drawImage(o, x0, y0, x1-x0, y1-y0); }
   }
   graticule(x0, y0, x1, y1, b);
+  drawTitles();
   if (revealed) s.blind_test.forEach(k => {
     const [kx, ky] = P(k.lat, k.lon), rpx = DATA.hit_km / 111.32 * view.k;
     cx.beginPath(); cx.arc(kx, ky, rpx, 0, 7); cx.fillStyle = "rgba(91,139,208,.08)"; cx.fill();
@@ -375,9 +470,10 @@ function draw(){
     cx.globalAlpha = a;
     if (on){ cx.beginPath(); cx.arc(x, y, r + 6, 0, 7); cx.strokeStyle = C.gold2; cx.lineWidth = 1; cx.stroke(); }
     cx.beginPath(); cx.arc(x, y, r, 0, 7);
-    cx.fillStyle = top ? C.gold2 : "rgba(12,31,27,.88)"; cx.fill();
-    cx.lineWidth = 1.4; cx.strokeStyle = top ? C.mal : C.gold2; cx.stroke();
-    cx.fillStyle = top ? C.mal : C.ivory; cx.font = `500 ${top ? 12.5 : 11.5}px Spectral, Georgia, serif`; cx.textAlign = "center"; cx.textBaseline = "middle";
+    const lc = layer === "lic" ? LC[licOf(t).status] : null;
+    cx.fillStyle = lc || (top ? C.gold2 : "rgba(12,31,27,.88)"); cx.fill();
+    cx.lineWidth = 1.4; cx.strokeStyle = lc ? C.mal : top ? C.mal : C.gold2; cx.stroke();
+    cx.fillStyle = lc || top ? C.mal : C.ivory; cx.font = `500 ${top ? 12.5 : 11.5}px Spectral, Georgia, serif`; cx.textAlign = "center"; cx.textBaseline = "middle";
     cx.fillText(String(t.rank), x, y + .5);
     cx.globalAlpha = 1;
   });
@@ -390,6 +486,7 @@ function draw(){
     cx.fillStyle = C.mal; cx.fillRect(kx - w/2, ky - 44, w, 24); cx.strokeStyle = C.azur; cx.lineWidth = 1; cx.strokeRect(kx - w/2 + .5, ky - 43.5, w - 1, 23);
     cx.fillStyle = "#e9f0fb"; cx.fillText(lab, kx, ky - 40);
   });
+  drawProbe();
   scaleBar(); northArrow(L().dir === "rtl" ? 40 : W - 40, H - 128);
   if (anim) requestAnimationFrame(draw);
 }
@@ -404,15 +501,16 @@ cv.addEventListener("pointermove", e => {
   if (Math.abs(dx) + Math.abs(dy) > 1) moved = true;
   view.lon -= dx / (view.k * view.cos); view.lat += dy / view.k; draw();
 });
-const up = e => { ptrs.delete(e.pointerId); pinch0 = 0; cv.classList.remove("drag"); if (!moved && e.type === "pointerup"){ const t = hit(e.offsetX, e.offsetY); if (t) focusTarget(t.rank); } };
+const up = e => { ptrs.delete(e.pointerId); pinch0 = 0; cv.classList.remove("drag"); if (!moved && e.type === "pointerup"){ const t = hit(e.offsetX, e.offsetY); if (t) focusTarget(t.rank); else probeAt(e.offsetX, e.offsetY); } };
 cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
 cv.addEventListener("wheel", e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * 0.0015), e.offsetX, e.offsetY); }, {passive:false});
 $("zin").onclick = () => zoom(1.6); $("zout").onclick = () => zoom(1/1.6);
 function hit(x, y){ return S().targets.find(t => { const [px, py] = P(t.lat, t.lon); return Math.hypot(px-x, py-y) < 16; }); }
 function hover(x, y){
   const t = hit(x, y), tip = $("tip");
-  if (!t){ tip.style.display = "none"; cv.style.cursor = ""; return; }
-  cv.style.cursor = "pointer"; tip.style.display = "block"; tip.textContent = `${t.label}   ${ll(t.lat, t.lon)}   ${t.area_ha} ha`;
+  const [la, lo] = G(x, y); $("readout").textContent = ll(la, lo);
+  if (!t){ tip.style.display = "none"; cv.style.cursor = "crosshair"; return; }
+  cv.style.cursor = "pointer"; tip.style.display = "block"; tip.textContent = `${t.label}   ${ll(t.lat, t.lon)}   ${t.area_ha} ha   ·   ${L().lic.st[licOf(t).status]}`;
   tip.style.left = Math.min(x + 16, W - tip.offsetWidth - 8) + "px"; tip.style.top = (y - 36) + "px";
 }
 
@@ -426,9 +524,10 @@ function init(){
   $("langs").onclick = e => { const b = e.target.closest("button"); if (!b) return; lang = b.dataset.l; try{localStorage.setItem("madar-min-lang", lang)}catch(e){} render(true); };
   $("reveal").onclick = () => { revealed = !revealed; renderBlind(); renderReveal(); if (revealed) fitReveal(); else draw(); };
   new ResizeObserver(resize).observe(cv);
-  const hi = DATA.sites.findIndex(s => "#" + s.id === location.hash); if (hi >= 0) cur = hi;     // ./#anzarane opens that site
+  const [hs, ht] = location.hash.slice(1).split("/"); const hi = DATA.sites.findIndex(s => s.id === hs); if (hi >= 0) cur = hi;     // ./#anzarane opens that site
   render(false);
   const at = document.querySelector(`.site-t[data-i="${cur}"]`); if (at && at.scrollIntoView) at.scrollIntoView({block: "nearest", inline: "center"});
+  loadLic(() => { if (ht){ const g = S().targets.find(x => x.label === ht); if (g) focusTarget(g.rank); } });
   fetch("test/test.json").then(r => r.ok ? r.json() : null).then(d => { if (d && d.summary){ window.TEST_SUMMARY = d.summary; $("proof").innerHTML = proofText(); } }).catch(() => {});
 }
 const SAHARA_T={ar:"مسح الصحراء",fr:"Levé du Sahara",en:"Sahara survey"},FIELD_T={ar:"مدار الميدان",fr:"Madar Terrain",en:"Madar Field"};
@@ -444,8 +543,8 @@ function render(keepView){
   $("wmSub").textContent = t.wm; $("proof").innerHTML = proofText();
   [...$("langs").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
   $("sites").innerHTML = DATA.sites.map((s, i) => `<button class="site-t" role="tab" aria-selected="${i===cur}" data-i="${i}"><b>${esc(lang==="ar"?s.name_ar:s.name)}</b><span>${esc(lang==="ar"?s.metal_ar:s.metal)}</span></button>`).join("");
-  $("sites").onclick = e => { const b = e.target.closest(".site-t"); if (!b) return; cur = +b.dataset.i; revealed = false; sel = 0; render(false); };
-  if (!S().images[layer + ".png"] && !S().images[layer + ".jpg"] && layer !== "truecolor") layer = "score";
+  $("sites").onclick = e => { const b = e.target.closest(".site-t"); if (!b) return; cur = +b.dataset.i; revealed = false; sel = 0; probe = null; closeCard(); render(false); };
+  if (!S().images[layer + ".png"] && !S().images[layer + ".jpg"] && layer !== "truecolor" && layer !== "lic") layer = "score";
   $("layers").innerHTML = Object.entries(t.layers).filter(([k]) => (k !== "ree" || S().images["ree.png"]) && (k !== "struct" || S().images["struct.jpg"]) && (k !== "emit" || S().images["emit.png"])).map(([k, v]) => `<button data-k="${k}" aria-pressed="${k===layer}">${v}</button>`).join("");
   $("layers").onclick = e => { const b = e.target.closest("button"); if (!b) return; layer = b.dataset.k; render(true); };
   const s = S();
@@ -459,7 +558,7 @@ function render(keepView){
   $("tTitle").textContent = t.targets;
   $("targets").innerHTML = s.targets.map((g, i) => `<li class="trow" role="button" tabindex="0" data-r="${g.rank}" aria-current="${g.rank===sel}" style="animation-delay:${i*45}ms">
       <span class="rk num">${g.rank}</span>
-      <span class="co num">${ll(g.lat, g.lon)}</span>
+      <span class="co"><span class="num">${ll(g.lat, g.lon)}</span><span class="lc"><span class="chip ${licOf(g).status}">${t.lic.st[licOf(g).status]}</span></span></span>
       <span class="st"><span class="bar"><i style="width:${g.rel}%"></i></span><button class="copy" data-c="${g.lat.toFixed(5)}, ${g.lon.toFixed(5)}">${t.copy}</button></span>
       <span class="mt"><span class="num">${g.area_ha}</span> ${t.ha}، <span class="num">${g.rel}%</span> ${t.rel}${g.struct_km!=null&&g.struct_km<0.5?` · <b style="color:var(--gold-2)">${t.onFault}</b>`:""}${g.ring_km!=null&&g.ring_km<0.5?` · <b style="color:var(--azurite)">${t.onRing}</b>`:""}${g.emit&&g.emit.fam?` · <b style="color:${FAMC[g.emit.fam]}">EMIT: ${t.fam[g.emit.fam]} ×${g.emit.x}</b>`:""}</span></li>`).join("");
   if (lang !== "ar") $("targets").querySelectorAll(".mt").forEach((m, i) => { const g = s.targets[i]; m.innerHTML = `<span class="num">${g.area_ha}</span> ${t.ha}, <span class="num">${g.rel}%</span> ${t.rel}${g.struct_km!=null&&g.struct_km<0.5?` · <b style="color:var(--gold-2)">${t.onFault}</b>`:""}${g.ring_km!=null&&g.ring_km<0.5?` · <b style="color:var(--azurite)">${t.onRing}</b>`:""}${g.emit&&g.emit.fam?` · <b style="color:${FAMC[g.emit.fam]}">EMIT: ${t.fam[g.emit.fam]} ×${g.emit.x}</b>`:""}`; });
@@ -472,7 +571,8 @@ function render(keepView){
   $("mTitle").textContent = t.mTitle; $("method").innerHTML = t.method.replace("${TOP}", DATA.top_percent);
   $("limTitle").textContent = t.limTitle; $("limits").innerHTML = t.limits;
   $("foot").innerHTML = `${esc(DATA.source)}<br>${t.scenes}: <span class="num">${s.scenes.map(x => esc(x.date)).join(", ")}</span><br><span class="num">${s.scenes.map(x => esc(x.id)).join("<br>")}</span>`;
-  renderBlind(); renderStruct(); renderEmit(); renderReveal(); renderLegend();
+  renderBlind(); renderLic(); renderStruct(); renderEmit(); renderReveal(); renderLegend();
+  if (cardFor) openCard(cardFor);
   if (!keepView){ born = matchMedia("(prefers-reduced-motion: reduce)").matches ? -1e9 : performance.now(); resize(); fit(s.bounds, 64); } else draw();
 }
 function renderReveal(){ $("reveal").style.visibility = S().blind_test.length ? "" : "hidden"; $("reveal").textContent = revealed ? L().hide : L().reveal; $("reveal").setAttribute("aria-pressed", revealed); }
@@ -521,6 +621,7 @@ function renderBlind(){
 function renderLegend(){
   const t = L();
   if (layer === "truecolor"){ $("legend").textContent = t.tc; return; }
+  if (layer === "lic"){ $("legend").innerHTML = `<div style="margin-bottom:6px;color:var(--ivory)">${t.lic.layer}</div>` + LS.map(k => `<div style="display:flex;align-items:center;gap:7px;margin:3px 0"><i style="width:10px;height:10px;border-radius:50%;background:${LC[k]}"></i>${t.lic.st[k]}</div>`).join("") + `<div class="lh2">${t.lic.hint}</div>`; return; }
   if (layer === "emit"){ const e = S().emit || {families:{}}; $("legend").innerHTML = Object.keys(e.families).sort((a,b)=>e.families[b]-e.families[a]).slice(0,8).map(f=>`<div><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px;background:${FAMC[f]}"></i>${t.fam[f]||f}</div>`).join("") + `<div style="opacity:.75"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px;background:#333"></i>${t.emNc}</div>`; return; }
   if (layer === "struct"){ $("legend").innerHTML = `<div class="bar" style="background:linear-gradient(90deg,#ff8080,#80ff80,#8080ff,#ff8080)"></div><div>${t.stLeg.join("<br>")}</div>`; return; }
   if (layer === "ratios"){ const c = ["#e05050","#50d070","#5a90f0"]; $("legend").innerHTML = `<div class="rgb">${t.rgb.map((x,i)=>`<span><i style="background:${c[i]}"></i>${x}</span>`).join("")}</div>`; return; }
@@ -534,9 +635,135 @@ function fitReveal(){
 }
 function focusTarget(r){
   const g = S().targets.find(x => x.rank === r); if (!g) return;
-  sel = r; view.lat = g.lat; view.lon = g.lon; view.k = Math.max(view.k, 900 / 0.03 * (H / 900)); draw();
+  sel = r; view.lat = g.lat; view.lon = g.lon; view.k = Math.max(view.k, H / 0.06); draw();
   document.querySelectorAll(".trow").forEach(x => x.setAttribute("aria-current", +x.dataset.r === r));
+  probe = null; openCard({kind:"t", r});
 }
+
+/* ---------- mining titles: licences.json (official checks) + this browser's own checks ---------- */
+const LS = ["free","lapsed","active","pending","unknown"];
+const LC = {free:"#7fc2a6", lapsed:"#e0a43a", active:"#d0644b", pending:"#6f9be0", unknown:"#6f877c"};
+const LKEY = "madar-lic-v1";
+let LIC = {registry:"https://dmcm.mem.gov.ma", sites:{}}, MINE = {}, probe = null, cardFor = null;
+try{ MINE = JSON.parse(localStorage.getItem(LKEY) || "{}") || {}; }catch(e){ MINE = {}; }
+function loadLic(cb){
+  fetch("licences.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.sites) LIC = d; }).catch(() => {})
+    .finally(() => { render(true); cb && cb(); });
+}
+const LS_SITE = () => (LIC.sites || {})[S().id] || {};
+function inPoly(la, lo, poly){ let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++){ const [ai, oi] = poly[i], [aj, oj] = poly[j]; if ((ai > la) !== (aj > la) && lo < (oj - oi) * (la - ai) / (aj - ai) + oi) c = !c; } return c; }
+function titlesAt(la, lo){ return (LS_SITE().titles || []).filter(ti => ti.poly && ti.poly.length > 2 && inPoly(la, lo, ti.poly)); }
+const RANK = {active:4, pending:3, lapsed:2, free:1, unknown:0};
+function licOf(t){
+  const site = LS_SITE(), mine = ((MINE[S().id] || {})[t.label]) || null, off = (site.targets || {})[t.label] || null;
+  const tis = titlesAt(t.lat, t.lon).sort((a, b) => RANK[b.status] - RANK[a.status]);
+  let status = "unknown", title = tis[0] || null, src = null;
+  if (title){ status = title.status; src = site.source || LIC.source || null; }
+  else if (off && off.status){ status = off.status; src = off.source || site.source || null; }
+  else if (site.checked){ status = "free"; src = site.source || null; }
+  if (mine && mine.status) return {status: mine.status, title, note: mine.note || "", date: mine.date, mine: true, official: status, src};
+  return {status, title, note: (off && off.note) || "", src, mine: false};
+}
+function saveMine(label, patch){
+  const id = S().id; MINE[id] = MINE[id] || {};
+  const m = Object.assign({}, MINE[id][label] || {}, patch, {date: new Date().toISOString().slice(0, 10)});
+  if (!m.status && !m.note) delete MINE[id][label]; else MINE[id][label] = m;
+  try{ localStorage.setItem(LKEY, JSON.stringify(MINE)); }catch(e){}
+}
+function nMine(){ return Object.values(MINE).reduce((a, o) => a + Object.keys(o || {}).length, 0); }
+function drawTitles(){
+  const tis = LS_SITE().titles || []; if (!tis.length) return;
+  const on = layer === "lic";
+  tis.forEach(ti => { if (!ti.poly || ti.poly.length < 3) return;
+    cx.beginPath(); ti.poly.forEach(([la, lo], i) => { const [x, y] = P(la, lo); i ? cx.lineTo(x, y) : cx.moveTo(x, y); }); cx.closePath();
+    const c = LC[ti.status] || LC.unknown;
+    if (on){ cx.globalAlpha = .16; cx.fillStyle = c; cx.fill(); cx.globalAlpha = 1; }
+    cx.setLineDash(ti.status === "lapsed" ? [6, 4] : []); cx.lineWidth = on ? 1.6 : 1; cx.strokeStyle = on ? c : "rgba(239,232,216,.35)"; cx.stroke(); cx.setLineDash([]);
+    if (on && ti.number){ const [x, y] = P(ti.poly[0][0], ti.poly[0][1]); cx.font = "500 11px IBM Plex Sans, sans-serif"; cx.fillStyle = c; cx.textAlign = "left"; cx.textBaseline = "bottom"; cx.fillText(ti.number, x + 4, y - 3); }
+  });
+}
+function drawProbe(){
+  if (!probe) return;
+  const [x, y] = P(probe.lat, probe.lon), st = probe.titles.length ? probe.titles[0].status : null;
+  cx.save(); cx.strokeStyle = C.ivory; cx.lineWidth = 1.2;
+  cx.beginPath(); cx.moveTo(x - 14, y); cx.lineTo(x - 5, y); cx.moveTo(x + 5, y); cx.lineTo(x + 14, y); cx.moveTo(x, y - 14); cx.lineTo(x, y - 5); cx.moveTo(x, y + 5); cx.lineTo(x, y + 14); cx.stroke();
+  cx.beginPath(); cx.arc(x, y, 3.2, 0, 7); cx.fillStyle = st ? LC[st] : C.gold2; cx.fill();
+  if (probe.near){ const g = S().targets.find(q => q.label === probe.near.label); if (g){ const [gx, gy] = P(g.lat, g.lon);
+    cx.setLineDash([3, 4]); cx.strokeStyle = "rgba(228,200,142,.7)"; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(gx, gy); cx.stroke(); cx.setLineDash([]); } }
+  cx.restore();
+}
+const kmBetween = (a, b, c, d) => { const R = 6371, dl = (c - a) * Math.PI / 180, dn = (d - b) * Math.PI / 180, m = Math.sin(dl/2)**2 + Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dn/2)**2; return 2 * R * Math.asin(Math.sqrt(m)); };
+function probeAt(x, y){
+  const [la, lo] = G(x, y), b = S().bounds;
+  if (la < b[0][0] - .05 || la > b[1][0] + .05 || lo < b[0][1] - .05 || lo > b[1][1] + .05){ probe = null; closeCard(); draw(); return; }
+  let near = null; S().targets.forEach(g => { const d = kmBetween(la, lo, g.lat, g.lon); if (!near || d < near.d) near = {label: g.label, d}; });
+  probe = {lat: la, lon: lo, titles: titlesAt(la, lo), near}; sel = 0;
+  document.querySelectorAll(".trow").forEach(r => r.setAttribute("aria-current", "false"));
+  openCard({kind: "p"}); draw();
+}
+function closeCard(){ cardFor = null; $("card").hidden = true; }
+function titleKV(ti){
+  const l = L().lic, row = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : "";
+  return `<dl class="kv">${row(l.holder, ti.holder)}${row(l.type, l.types[ti.type] || ti.type)}${row(l.num, ti.number)}${row(l.substance, ti.substance)}${row(l.dates, [ti.granted, ti.expires].filter(Boolean).join(" → "))}</dl>`;
+}
+function openCard(f){
+  cardFor = f; const t = L(), l = t.lic, card = $("card"), s = S();
+  const reg = esc(LIC.registry || "https://dmcm.mem.gov.ma");
+  if (f.kind === "p" && probe){
+    const near = probe.near ? l.nearest(probe.near.label, probe.near.d.toFixed(1)) : "";
+    card.innerHTML = `<button class="x" aria-label="close">×</button><div class="kick">${l.probe}</div>
+      <h3 class="num" style="font-size:19px;margin-top:6px">${ll(probe.lat, probe.lon)}</h3>
+      <div class="lbox">${probe.titles.length ? probe.titles.map(ti => `<div class="lh"><span>${l.inTitle}</span><span class="chip solid ${ti.status}">${l.st[ti.status]}</span></div>${titleKV(ti)}`).join("")
+        : `<div class="lh"><span class="chip ${LS_SITE().checked ? "free" : "unknown"}">${LS_SITE().checked ? l.st.free : l.st.unknown}</span></div><p>${LS_SITE().checked ? l.noTitle : l.stLong.unknown}</p>`}</div>
+      <p class="meta" style="margin:12px 0 0;font-size:12.5px;color:var(--sage)">${near}</p>
+      <div class="btns"><button class="btn pri" data-a="verify" data-c="${probe.lat.toFixed(5)}, ${probe.lon.toFixed(5)}">${l.verify} ↗</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${probe.lat.toFixed(5)},${probe.lon.toFixed(5)}&t=k">${l.gmaps} ↗</a>${probe.near ? `<button class="btn" data-a="goto" data-l="${probe.near.label}">${l.target} ${probe.near.label}</button>` : ""}</div>`;
+  } else if (f.kind === "t"){
+    const g = s.targets.find(x => x.rank === f.r); if (!g){ closeCard(); return; }
+    const lic = licOf(g), ti = lic.title;
+    const facts = [[l.area, `<span class="num">${g.area_ha}</span> ${t.ha}`], [l.rel, `<span class="num">${g.rel}%</span>`],
+      g.emit && g.emit.fam ? [l.emit, `${t.fam[g.emit.fam] || g.emit.fam} <span class="num">×${g.emit.x}</span>`] : null,
+      [l.struct, [g.struct_km != null && g.struct_km < .5 ? t.onFault : null, g.ring_km != null && g.ring_km < .5 ? t.onRing : null].filter(Boolean).join(" · ") || "—"]].filter(Boolean);
+    card.innerHTML = `<button class="x" aria-label="close">×</button><div class="kick">${l.target} · ${esc(lang === "ar" ? s.name_ar : s.name)}</div>
+      <h3>${g.label} <span style="font-size:14px;color:var(--sage-2)">${l.rank} <span class="num">${g.rank}</span>/<span class="num">${s.targets.length}</span></span></h3>
+      <div class="co"><span class="num">${ll(g.lat, g.lon)}</span><button class="copy" data-c="${g.lat.toFixed(5)}, ${g.lon.toFixed(5)}">${t.copy}</button></div>
+      <dl class="kv">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+      <div class="lbox"><div class="lh"><span>${l.title}</span><span class="chip solid ${lic.status}">${l.st[lic.status]}</span></div>
+        <p>${l.stLong[lic.status]}</p>${ti ? titleKV(ti) : ""}${lic.src ? `<p>${l.src}: ${esc(lic.src)}</p>` : ""}
+        <div style="margin-top:12px;font-size:12px;color:var(--sage)">${l.setSt}${lic.mine ? ` · <span class="num">${esc(lic.date || "")}</span>` : ""}</div>
+        <div class="seg">${["free","lapsed","active","pending"].map(k => `<button class="${k}" data-st="${k}" aria-pressed="${lic.mine && lic.status === k}">${l.st[k]}</button>`).join("")}</div>
+        <input class="note" id="note" placeholder="${l.note}" value="${esc(lic.mine ? lic.note : "")}">
+      </div>
+      <div class="btns"><button class="btn pri" data-a="verify" data-c="${g.lat.toFixed(5)}, ${g.lon.toFixed(5)}">${l.verify} ↗</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${g.lat.toFixed(5)},${g.lon.toFixed(5)}&t=k">${l.gmaps} ↗</a></div>`;
+    card.querySelector(".seg").onclick = e => { const b = e.target.closest("button"); if (!b) return;
+      const cur0 = ((MINE[s.id] || {})[g.label] || {}).status; saveMine(g.label, {status: cur0 === b.dataset.st ? undefined : b.dataset.st, note: $("note").value.trim()}); render(true); };
+    $("note").onchange = () => { saveMine(g.label, {note: $("note").value.trim()}); renderLic(); };
+  }
+  card.hidden = false;
+  card.querySelector(".x").onclick = () => { probe = null; sel = 0; closeCard(); document.querySelectorAll(".trow").forEach(r => r.setAttribute("aria-current", "false")); draw(); };
+  card.querySelectorAll("[data-a=verify]").forEach(b => b.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(b.dataset.c).catch(() => {}); window.open(reg, "_blank", "noopener"); b.textContent = l.copiedCo; });
+  card.querySelectorAll(".copy").forEach(c => c.onclick = () => navigator.clipboard && navigator.clipboard.writeText(c.dataset.c).then(() => { c.textContent = t.copied; setTimeout(() => c.textContent = t.copy, 1200); }));
+  const go = card.querySelector("[data-a=goto]"); if (go) go.onclick = () => { const g = s.targets.find(x => x.label === go.dataset.l); if (g) focusTarget(g.rank); };
+}
+function renderLic(){
+  const t = L(), l = t.lic, s = S(), site = LS_SITE(), n = {free:0, lapsed:0, active:0, pending:0, unknown:0};
+  s.targets.forEach(g => n[licOf(g).status]++);
+  const nm = nMine();
+  $("lic").innerHTML = `<h2 class="title">${l.title}</h2><p>${l.p}</p>
+    <div class="tally">${LS.map(k => `<div style="border-color:${n[k] ? LC[k] : "var(--rule)"}"><b class="num" style="color:${n[k] ? LC[k] : "var(--sage-2)"}">${n[k]}</b><span>${l.st[k]}</span></div>`).join("")}</div>
+    <p class="meta" style="font-size:12px;color:var(--sage-2)">${site.checked ? l.checked(esc(site.checked)) : l.never}${site.source ? " · " + esc(site.source) : ""}</p>
+    ${nm ? `<p class="meta" style="font-size:12px;color:var(--sage-2);margin-top:4px">${l.local(nm)}</p>` : ""}
+    <div class="btns"><a class="btn pri" href="${esc(LIC.registry || "https://dmcm.mem.gov.ma")}" target="_blank" rel="noopener">${l.open} ↗</a>${nm ? `<button class="btn" id="licx">${ICON.dl} ${l.export}</button>` : `<button class="btn" id="licmap">${l.layer}</button>`}</div>`;
+  const x = $("licx"); if (x) x.onclick = exportLic;
+  const m = $("licmap"); if (m) m.onclick = () => { layer = "lic"; render(true); };
+}
+function exportLic(){
+  const out = JSON.parse(JSON.stringify(LIC)); out.sites = out.sites || {};
+  Object.entries(MINE).forEach(([id, o]) => { const st = out.sites[id] = out.sites[id] || {}; st.targets = st.targets || {};
+    Object.entries(o).forEach(([lab, v]) => { st.targets[lab] = Object.assign({}, st.targets[lab] || {}, {status: v.status, note: v.note, source: "field check " + v.date}); }); });
+  out.exported = new Date().toISOString();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], {type: "application/json"})); a.download = "licences.json"; a.click();
+}
+
 window.addEventListener("load", init);
 </script>
 </body>
