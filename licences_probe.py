@@ -15,6 +15,7 @@ def get(u):
     except Exception as e:
         log(f"GET {u} -> ERR {e}"); return None
 pages = {}
+for u in ["http://dmcm.mem.gov.ma/", "https://www.mem.gov.ma/", "https://mem.gov.ma/", "https://www.onhym.com/", "https://www.google.com/"]: get(u)
 r = get(BASE + "/")
 if r is not None:
     pages[r.url] = r.text; log("---- HOME (first 4000 chars) ----"); log(r.text[:4000])
