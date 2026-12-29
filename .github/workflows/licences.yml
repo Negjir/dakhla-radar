@@ -1,0 +1,34 @@
+name: MADAR Minerals licences (official cadastre)
+
+on:
+  push:
+    branches: [main]
+    paths: ["licences_probe.py", "licences.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: licences
+  cancel-in-progress: false
+
+jobs:
+  licences:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Probe / fetch
+        run: |
+          if [ -f licences.py ]; then python licences.py; else python licences_probe.py; fi
+      - name: Commit
+        run: |
+          git config user.name "madar-bot"; git config user.email "madar-bot@users.noreply.github.com"
+          git add -A data docs/minerals/licences.json || true
+          git diff --cached --quiet || git commit -m "Licences $(date -u +%F-%H%M)"
+          git pull --rebase -q && git push -q
