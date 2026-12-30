@@ -1,6 +1,6 @@
 {
- "day": "2026-12-29",
- "made": "2026-12-29 15:30 UTC",
+ "day": "2026-12-30",
+ "made": "2026-12-30 14:49 UTC",
  "demo": false,
  "box": [
   23.56,
@@ -51,7 +51,6 @@
   }
  ],
  "sst_days": [
-  "2026-11-29",
   "2026-11-30",
   "2026-12-01",
   "2026-12-02",
@@ -80,10 +79,10 @@
   "2026-12-25",
   "2026-12-26",
   "2026-12-27",
-  "2026-12-28"
+  "2026-12-28",
+  "2026-12-29"
  ],
  "chl_days": [
-  "2026-11-29",
   "2026-11-30",
   "2026-12-01",
   "2026-12-02",
@@ -112,16 +111,17 @@
   "2026-12-25",
   "2026-12-26",
   "2026-12-27",
-  "2026-12-28"
+  "2026-12-28",
+  "2026-12-29"
  ],
- "sst_day": "2026-12-28",
- "chl_day": "2026-12-28",
+ "sst_day": "2026-12-29",
+ "chl_day": "2026-12-29",
  "s2": {
-  "day": "2026-12-27",
-  "age": 2,
+  "day": "2026-12-29",
+  "age": 1,
   "ids": [
-   "S2C_28QCM_20261227_0_L2A",
-   "S2C_28QDM_20261227_0_L2A"
+   "S2A_28QCM_20261229_0_L2A",
+   "S2A_28QDM_20261229_0_L2A"
   ],
   "size": [
    1400,
@@ -129,110 +129,110 @@
   ]
  },
  "wind": {
-  "t0": "2026-12-29T15:00",
+  "t0": "2026-12-30T14:00",
   "speed": [
-   7,
    9,
-   12,
-   12,
-   12,
-   12,
-   12,
-   12,
    11,
-   11,
-   10,
-   10,
-   9,
-   9,
-   8,
-   9,
-   9,
-   8,
-   7,
-   6,
-   5,
-   6,
-   7,
-   8,
-   10,
+   13,
+   13,
    13,
    12,
    12,
    12,
    12,
    12,
+   12,
+   12,
+   12,
+   11,
+   11,
+   10,
+   10,
+   11,
+   11,
+   10,
+   11,
+   11,
+   12,
+   11,
+   11,
+   12,
+   14,
+   15,
+   13,
+   13,
+   15,
+   14,
+   13,
+   12,
+   12,
    11,
    11,
    11,
    11,
-   10,
-   10,
-   10,
-   10,
-   10,
-   10,
-   10,
-   10,
-   10,
-   10,
-   10,
-   10,
-   11
+   11,
+   11,
+   11,
+   11,
+   11,
+   12,
+   13,
+   13,
+   13
   ],
   "dir": [
-   45,
-   18,
+   11,
+   4,
+   0,
+   3,
    8,
-   9,
-   17,
-   21,
-   29,
-   35,
-   38,
-   46,
+   16,
+   22,
+   26,
+   31,
+   33,
+   33,
+   37,
+   44,
    54,
-   58,
-   65,
-   65,
    57,
    55,
-   60,
-   68,
-   73,
-   67,
    56,
-   37,
-   27,
-   17,
-   4,
-   360,
-   1,
-   7,
-   14,
-   21,
-   26,
-   32,
-   37,
-   38,
-   40,
-   45,
-   48,
+   57,
+   55,
    53,
-   57,
-   60,
-   62,
-   54,
-   57,
+   52,
+   45,
+   38,
+   36,
+   27,
+   18,
+   10,
+   8,
+   14,
+   18,
+   20,
+   29,
+   35,
+   42,
+   46,
+   50,
    56,
-   49,
-   40,
-   31,
-   20
+   56,
+   54,
+   55,
+   56,
+   57,
+   57,
+   57,
+   52,
+   50,
+   48,
+   51
   ],
-  "now_kn": 7,
-  "max_kn": 13,
-  "dir_now": 45
+  "now_kn": 9,
+  "max_kn": 15,
+  "dir_now": 11
  },
  "sources": {
   "s2": "Sentinel-2 L2A (ESA Copernicus, Earth Search)",
@@ -254,22 +254,21 @@
     {
      "level": 2,
      "key": "bloom",
-     "ar": "الكلوروفيل ×2.9 عن المعتاد في هذا الموسم (12.0 mg/m³): ازدهار طحالب قوي محتمل. زيدوا أخذ العينات وتابعوا نشرات INRH",
-     "fr": "Chlorophylle ×2.9 par rapport à la normale de saison (12.0 mg/m³) : forte efflorescence possible. Renforcer les prélèvements, suivre les bulletins INRH"
+     "ar": "الكلوروفيل ×2.7 عن المعتاد في هذا الموسم (11.1 mg/m³): ازدهار طحالب قوي محتمل. زيدوا أخذ العينات وتابعوا نشرات INRH",
+     "fr": "Chlorophylle ×2.7 par rapport à la normale de saison (11.1 mg/m³) : forte efflorescence possible. Renforcer les prélèvements, suivre les bulletins INRH"
     }
    ],
-   "sst": 17.21,
-   "chl": 12.01,
-   "chl_normal": 4.13,
-   "chl_ratio": 2.91,
+   "sst": 17.13,
+   "chl": 11.05,
+   "chl_normal": 4.1,
+   "chl_ratio": 2.7,
    "s2": {
-    "ndci": -0.192,
-    "ndci_p90": -0.148,
-    "turb": 4.3,
+    "ndci": -0.135,
+    "ndci_p90": -0.088,
+    "turb": 4.2,
     "px": 43492
    },
    "sst_series": [
-    20.28,
     20.33,
     20.21,
     20.23,
@@ -298,10 +297,10 @@
     17.49,
     17.46,
     17.28,
-    17.21
+    17.21,
+    17.13
    ],
    "chl_series": [
-    8.4,
     5.22,
     8.07,
     7.65,
@@ -330,7 +329,8 @@
     10.02,
     7.42,
     11.01,
-    12.01
+    12.01,
+    11.05
    ]
   },
   {
@@ -340,27 +340,26 @@
    "lat": 23.65,
    "lon": -15.85,
    "approx": true,
-   "level": 0,
+   "level": 2,
    "reasons": [
     {
-     "level": 0,
-     "key": "good",
-     "ar": "ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة",
-     "fr": "Bonnes conditions de croissance : nourriture suffisante, température adaptée"
+     "level": 2,
+     "key": "bloom",
+     "ar": "الكلوروفيل ×6.4 عن المعتاد في هذا الموسم (29.7 mg/m³): ازدهار طحالب قوي محتمل. زيدوا أخذ العينات وتابعوا نشرات INRH",
+     "fr": "Chlorophylle ×6.4 par rapport à la normale de saison (29.7 mg/m³) : forte efflorescence possible. Renforcer les prélèvements, suivre les bulletins INRH"
     }
    ],
    "sst": 17.26,
-   "chl": 5.39,
+   "chl": 29.72,
    "chl_normal": 4.65,
-   "chl_ratio": 1.16,
+   "chl_ratio": 6.39,
    "s2": {
-    "ndci": -0.261,
-    "ndci_p90": -0.15,
-    "turb": 2.8,
-    "px": 19786
+    "ndci": -0.134,
+    "ndci_p90": -0.075,
+    "turb": 4.6,
+    "px": 23779
    },
    "sst_series": [
-    20.35,
     20.39,
     20.29,
     20.36,
@@ -389,10 +388,10 @@
     17.65,
     17.55,
     17.4,
+    17.26,
     17.26
    ],
    "chl_series": [
-    28.1,
     7.23,
     21.38,
     10.81,
@@ -421,7 +420,8 @@
     14.43,
     17.96,
     34.99,
-    5.39
+    5.39,
+    29.72
    ]
   },
   {
@@ -440,18 +440,17 @@
      "fr": "Bonnes conditions de croissance : nourriture suffisante, température adaptée"
     }
    ],
-   "sst": 17.55,
-   "chl": 6.81,
-   "chl_normal": 5.08,
-   "chl_ratio": 1.34,
+   "sst": 17.6,
+   "chl": 6.16,
+   "chl_normal": 5.1,
+   "chl_ratio": 1.21,
    "s2": {
-    "ndci": -0.232,
-    "ndci_p90": 0.0,
-    "turb": 3.2,
-    "px": 26137
+    "ndci": -0.123,
+    "ndci_p90": -0.096,
+    "turb": 4.7,
+    "px": 43528
    },
    "sst_series": [
-    20.69,
     20.67,
     20.48,
     20.53,
@@ -480,10 +479,10 @@
     17.83,
     17.67,
     17.52,
-    17.55
+    17.55,
+    17.6
    ],
    "chl_series": [
-    5.29,
     3.78,
     5.05,
     5.81,
@@ -512,7 +511,8 @@
     10.45,
     7.09,
     5.65,
-    6.81
+    6.81,
+    6.16
    ]
   },
   {
@@ -531,18 +531,17 @@
      "fr": "Bonnes conditions de croissance : nourriture suffisante, température adaptée"
     }
    ],
-   "sst": 17.72,
-   "chl": 4.6,
-   "chl_normal": 5.93,
-   "chl_ratio": 0.78,
+   "sst": 17.86,
+   "chl": 3.97,
+   "chl_normal": 5.99,
+   "chl_ratio": 0.66,
    "s2": {
-    "ndci": -0.233,
-    "ndci_p90": 0.0,
-    "turb": 1.6,
-    "px": 33155
+    "ndci": -0.089,
+    "ndci_p90": -0.04,
+    "turb": 3.1,
+    "px": 43162
    },
    "sst_series": [
-    21.28,
     21.18,
     21.08,
     20.93,
@@ -571,10 +570,10 @@
     18.28,
     18.11,
     17.94,
-    17.72
+    17.72,
+    17.86
    ],
    "chl_series": [
-    12.64,
     20.31,
     8.26,
     7.5,
@@ -603,7 +602,8 @@
     11.21,
     3.17,
     4.82,
-    4.6
+    4.6,
+    3.97
    ]
   },
   {
@@ -622,18 +622,17 @@
      "fr": "Eau trouble (~398 FNU) : sédiments, alimentation moins bonne"
     }
    ],
-   "sst": 17.09,
-   "chl": 3.06,
-   "chl_normal": 4.39,
-   "chl_ratio": 0.7,
+   "sst": 17.12,
+   "chl": 3.78,
+   "chl_normal": 4.49,
+   "chl_ratio": 0.84,
    "s2": {
-    "ndci": 0.102,
-    "ndci_p90": 0.157,
+    "ndci": 0.11,
+    "ndci_p90": 0.153,
     "turb": 398.2,
-    "px": 4406
+    "px": 3688
    },
    "sst_series": [
-    19.99,
     20.12,
     19.93,
     19.96,
@@ -662,10 +661,10 @@
     17.54,
     17.54,
     17.29,
-    17.09
+    17.09,
+    17.12
    ],
    "chl_series": [
-    6.36,
     6.73,
     5.82,
     5.41,
@@ -694,11 +693,12 @@
     5.75,
     2.25,
     3.31,
-    3.06
+    3.06,
+    3.78
    ]
   }
  ],
  "level": 2,
- "msg_ar": "🦪 مدار المحار · خليج الداخلة · 2026-12-29\n\n🔴 لاسارگا: 17.2° · كلوروفيل 12.0 — الكلوروفيل ×2.9 عن المعتاد في هذا الموسم (12.0 mg/m³): ازدهار طحالب قوي محتمل. زيدوا أخذ العينات وتابعوا نشرات INRH\n🟢 دونا بلانكا: 17.3° · كلوروفيل 5.4 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟢 وسط الخليج: 17.6° · كلوروفيل 6.8 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟢 بوطلحة: 17.7° · كلوروفيل 4.6 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟡 تنيكير: 17.1° · كلوروفيل 3.1 — ماء عكر (~398 FNU): غذاء أقل جودة ورواسب\n\n💨 الرياح 48 ساعة: حتى 13 عقدة\n\n⚠️ الأقمار لا تقيس السموم. القرار الرسمي للجني والبيع: نشرات INRH وكتابة الدولة المكلفة بالصيد البحري.",
- "msg_fr": "🦪 Madar Huîtres · Baie de Dakhla · 2026-12-29\n\n🔴 La Sarga : 17.2° · chl 12.0 — Chlorophylle ×2.9 par rapport à la normale de saison (12.0 mg/m³) : forte efflorescence possible. Renforcer les prélèvements, suivre les bulletins INRH\n🟢 Duna Blanca : 17.3° · chl 5.4 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟢 Centre de la baie : 17.6° · chl 6.8 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟢 Boutalha : 17.7° · chl 4.6 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟡 Tiniguir : 17.1° · chl 3.1 — Eau trouble (~398 FNU) : sédiments, alimentation moins bonne\n\n💨 Vent 48 h : jusqu'à 13 nœuds\n\n⚠️ Les satellites ne mesurent pas les toxines. Décision officielle de récolte et de vente : bulletins INRH / Pêche maritime."
+ "msg_ar": "🦪 مدار المحار · خليج الداخلة · 2026-12-30\n\n🔴 لاسارگا: 17.1° · كلوروفيل 11.1 — الكلوروفيل ×2.7 عن المعتاد في هذا الموسم (11.1 mg/m³): ازدهار طحالب قوي محتمل. زيدوا أخذ العينات وتابعوا نشرات INRH\n🔴 دونا بلانكا: 17.3° · كلوروفيل 29.7 — الكلوروفيل ×6.4 عن المعتاد في هذا الموسم (29.7 mg/m³): ازدهار طحالب قوي محتمل. زيدوا أخذ العينات وتابعوا نشرات INRH\n🟢 وسط الخليج: 17.6° · كلوروفيل 6.2 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟢 بوطلحة: 17.9° · كلوروفيل 4.0 — ظروف نمو جيدة: غذاء كافٍ وحرارة مناسبة\n🟡 تنيكير: 17.1° · كلوروفيل 3.8 — ماء عكر (~398 FNU): غذاء أقل جودة ورواسب\n\n💨 الرياح 48 ساعة: حتى 15 عقدة\n\n⚠️ الأقمار لا تقيس السموم. القرار الرسمي للجني والبيع: نشرات INRH وكتابة الدولة المكلفة بالصيد البحري.",
+ "msg_fr": "🦪 Madar Huîtres · Baie de Dakhla · 2026-12-30\n\n🔴 La Sarga : 17.1° · chl 11.1 — Chlorophylle ×2.7 par rapport à la normale de saison (11.1 mg/m³) : forte efflorescence possible. Renforcer les prélèvements, suivre les bulletins INRH\n🔴 Duna Blanca : 17.3° · chl 29.7 — Chlorophylle ×6.4 par rapport à la normale de saison (29.7 mg/m³) : forte efflorescence possible. Renforcer les prélèvements, suivre les bulletins INRH\n🟢 Centre de la baie : 17.6° · chl 6.2 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟢 Boutalha : 17.9° · chl 4.0 — Bonnes conditions de croissance : nourriture suffisante, température adaptée\n🟡 Tiniguir : 17.1° · chl 3.8 — Eau trouble (~398 FNU) : sédiments, alimentation moins bonne\n\n💨 Vent 48 h : jusqu'à 15 nœuds\n\n⚠️ Les satellites ne mesurent pas les toxines. Décision officielle de récolte et de vente : bulletins INRH / Pêche maritime."
 }
