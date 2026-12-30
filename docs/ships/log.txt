@@ -1,4 +1,4 @@
-[stac] 9 Sentinel-1 IW scenes 2026-12-25 → 2026-12-29
+[stac] 8 Sentinel-1 IW scenes 2026-12-26 → 2026-12-30
 [land] Copernicus_DSM_COG_10_N20_00_W018_00_DEM
 [land] Copernicus_DSM_COG_10_N20_00_W017_00_DEM
 [land] Copernicus_DSM_COG_10_N20_00_W016_00_DEM
