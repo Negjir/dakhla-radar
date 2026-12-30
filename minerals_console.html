@@ -143,12 +143,13 @@ details[open] summary::after{content:"−"}
 :root{--free:#7fc2a6;--lapsed:#e0a43a;--active:#d0644b;--pending:#6f9be0;--unknown:#6f877c}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;line-height:1;padding:4px 8px 4px 7px;border-radius:20px;border:1px solid currentColor;white-space:nowrap}
 .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.chip.free{color:var(--free)}.chip.lapsed{color:var(--lapsed)}.chip.active{color:var(--active)}.chip.pending{color:var(--pending)}.chip.unknown{color:var(--unknown)}
+.chip.free{color:var(--free)}.chip.lapsed{color:var(--lapsed)}.chip.active{color:var(--active)}.chip.pending{color:var(--pending)}.chip.unknown{color:var(--unknown)}.chip.reserved{color:#b79ad9}
 .chip.solid{color:var(--malachite)!important;border:0;font-weight:600;padding:5px 10px 5px 9px}
 .chip.solid::before{background:var(--malachite);opacity:.55}
-.chip.solid.free{background:var(--free)}.chip.solid.lapsed{background:var(--lapsed)}.chip.solid.active{background:var(--active)}.chip.solid.pending{background:var(--pending)}.chip.solid.unknown{background:var(--sage-2)}
+.chip.solid.free{background:var(--free)}.chip.solid.lapsed{background:var(--lapsed)}.chip.solid.active{background:var(--active)}.chip.solid.pending{background:var(--pending)}.chip.solid.unknown{background:var(--sage-2)}.chip.solid.reserved{background:#b79ad9}
+.odoc{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--rule)}.odoc h3{margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--ivory)}.odoc li{margin:0 0 10px;font-size:13px;line-height:1.65;color:var(--sage)}.odoc ul{list-style:none;margin:0;padding:0}.odoc b{color:var(--gold-2,#e4c88e);margin:0 0 0 6px}[dir=ltr] .odoc b{margin:0 6px 0 0}.odoc a{color:var(--sage-2);font-size:11.5px;display:block;overflow-wrap:anywhere}
 .trow .lc{display:block;margin-top:2px}
-.lic .tally{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 10px}
+.lic .tally{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 10px}
 .lic .tally div{border:1px solid var(--rule);border-radius:3px;padding:8px 4px 7px;text-align:center}
 .lic .tally b{display:block;font:400 22px/1 var(--title-lat)}
 .lic .tally span{display:block;margin-top:5px;font-size:10.5px;color:var(--sage-2);line-height:1.25}
@@ -260,8 +261,8 @@ details[open] summary::after{content:"−"}
 const DATA = /*__DATA__*/null;
 const T = {
   ar:{dir:"rtl",wm:"المعادن",lic:{layer:"الرخص المنجمية",title:"الرخص المنجمية",
-      st:{free:"حرة",lapsed:"رخصة سقطت",active:"رخصة سارية",pending:"طلب قيد الدراسة",unknown:"غير متحقق"},
-      stLong:{free:"لا توجد رخصة على هذا الموقع",lapsed:"كانت عليه رخصة ثم أُلغيت أو انتهت: فرصة",active:"عليه رخصة سارية لشركة أخرى",pending:"عليه طلب رخصة قيد الدراسة",unknown:"لم يُتحقق منه في السجل المنجمي بعد"},
+      st:{free:"حرة",lapsed:"رخصة سقطت",active:"رخصة سارية",pending:"طلب قيد الدراسة",reserved:"محجوزة (ONHYM)",unknown:"غير متحقق"},
+      stLong:{free:"لا توجد رخصة على هذا الموقع",lapsed:"كانت عليه رخصة ثم أُلغيت أو انتهت: فرصة",active:"عليه رخصة سارية لشركة أخرى",pending:"عليه طلب رخصة قيد الدراسة",reserved:"داخل المنطقة المحجوزة للدولة والممنوحة حصرياً لـ ONHYM. الحقوق المكتسبة قبل المرسوم محفوظة. تأكد من سريان الحجز اليوم لدى المديرية الجهوية.",unknown:"لم يُتحقق منه في السجل المنجمي بعد"},
       types:{AE:"رخصة استكشاف",PR:"رخصة بحث",LE:"رخصة استغلال"},
       p:"قبل أي خطوة ميدانية: هل الهدف حر، أم عليه رخصة، أم كانت عليه رخصة وسقطت؟ المرجع الرسمي هو السجل المنجمي الرقمي لوزارة الانتقال الطاقي، ويُؤكَّد كتابياً لدى المديرية الجهوية للمعادن.",
       checked:d=>`آخر تحقق للمنطقة: <span class="num">${d}</span>`,never:"لم يُسجَّل أي تحقق رسمي لهذه المنطقة بعد.",
@@ -270,7 +271,7 @@ const T = {
       setSt:"سجّل نتيجة تحققك",note:"رقم الرخصة، صاحبها، تاريخها…",verify:"تحقق في السجل",gmaps:"Google Maps",
       copiedCo:"نُسخت الإحداثيات: الصقها في بحث السجل",probe:"نقطة على الخريطة",inTitle:"داخل رخصة مسجلة",noTitle:"لا توجد رخصة مسجلة في مدار عند هذه النقطة",
       nearest:(t,d)=>`أقرب هدف: <b>${t}</b> على <span class="num">${d}</span> كم`,target:"هدف",rank:"الترتيب",area:"المساحة",rel:"القوة",emit:"EMIT",struct:"البنية",
-      hint:"<b>اضغط</b> على أي نقطة في الخريطة لمعرفة وضعيتها"},
+      edge:"على حدود المنطقة المحجوزة لـ ONHYM (هامش 5 كم): لا يمكن الجزم من الخريطة.",docs:"ما تقوله الوثائق الرسمية",docsN:"معطيات مؤرخة، لا تعوض التحقق من السجل اليوم.",decree:"المرسوم",hint:"<b>اضغط</b> على أي نقطة في الخريطة لمعرفة وضعيتها"},
     proof:h=>`الاختبار الأعمى: <b class="num">${h}</b>`,
     layers:{score:"نقاط مدار",truecolor:"صورة حقيقية",ratios:"تركيب المؤشرات",clay:"الطين",iron:"أكاسيد الحديد",ree:"العناصر النادرة (تجريبي)",struct:"البنيات: صدوع وحلقات",emit:"EMIT: المعادن (NASA)",lic:"الرخص المنجمية"},
     emT:"المعادن كما يراها EMIT (NASA)",emP:(c,n)=>`مقياس طيفي على محطة الفضاء الدولية يرى أكثر من 280 لوناً للصخر، ويحدد المعدن من شكل طيفه. صُوّر <b class="num">${c}%</b> من المنطقة في <b class="num">${n}</b> مرور. المناطق الرمادية لم يصورها EMIT بعد.`,emOn:"أهداف مدار التي يتركّز تحتها معدن أكثر من محيطها (×1.5 على الأقل)",emFe:"أكاسيد الحديد (تغطي سطح الصحراء كله تقريباً، لذلك تُقرأ منفصلة)",emNc:"خارج تغطية EMIT",emNone:"لا معدن واضح",
@@ -294,8 +295,8 @@ const T = {
     scenes:"الصور المستعملة",profile:{alteration:"نموذج التغيّر الحراري: طين وأكاسيد حديد",iron:"نموذج خام الحديد: حديد ثلاثي وثنائي",carbonatite:"نموذج الكربوناتيت: حديد وعناصر نادرة (تجريبي)"},
     rgb:["أحمر: طين","أخضر: أكاسيد الحديد","أزرق: حديد ثنائي"],low:"ضعيف",high:"قوي",known:"الموقع المعروف",tc:"Sentinel-2، ألوان حقيقية"},
   fr:{dir:"ltr",wm:"Minerals",lic:{layer:"Titres miniers",title:"Titres miniers",
-      st:{free:"Libre",lapsed:"Titre caduc",active:"Titre en vigueur",pending:"Demande en cours",unknown:"Non vérifié"},
-      stLong:{free:"Aucun titre sur ce site",lapsed:"Titre révoqué, renoncé ou expiré : opportunité",active:"Titre en vigueur détenu par un tiers",pending:"Demande de titre en instruction",unknown:"Pas encore vérifié au cadastre minier"},
+      st:{free:"Libre",lapsed:"Titre caduc",active:"Titre en vigueur",pending:"Demande en cours",reserved:"Réservé (ONHYM)",unknown:"Non vérifié"},
+      stLong:{free:"Aucun titre sur ce site",lapsed:"Titre révoqué, renoncé ou expiré : opportunité",active:"Titre en vigueur détenu par un tiers",pending:"Demande de titre en instruction",reserved:"Dans la zone réservée à l'État, en exclusivité pour l'ONHYM. Les droits acquis avant le décret sont préservés. Faites confirmer par la direction régionale que la réserve est toujours en vigueur.",unknown:"Pas encore vérifié au cadastre minier"},
       types:{AE:"Autorisation d'exploration",PR:"Permis de recherche",LE:"Licence d'exploitation"},
       p:"Avant tout travail de terrain : la cible est-elle libre, sous titre, ou d'anciens titres y sont-ils tombés ? La référence est le cadastre minier numérique du ministère de la Transition énergétique, à confirmer par écrit auprès de la direction régionale des mines.",
       checked:d=>`Dernière vérification de la zone : <span class="num">${d}</span>`,never:"Aucune vérification officielle enregistrée pour cette zone.",
@@ -304,7 +305,7 @@ const T = {
       setSt:"Enregistrer le résultat",note:"N° du titre, titulaire, date…",verify:"Vérifier au cadastre",gmaps:"Google Maps",
       copiedCo:"Coordonnées copiées : collez-les dans la recherche du cadastre",probe:"Point sur la carte",inTitle:"Dans un titre enregistré",noTitle:"Aucun titre enregistré dans Madar à ce point",
       nearest:(t,d)=>`Cible la plus proche : <b>${t}</b> à <span class="num">${d}</span> km`,target:"Cible",rank:"Rang",area:"Surface",rel:"Force",emit:"EMIT",struct:"Structure",
-      hint:"<b>Cliquez</b> n'importe où sur la carte pour voir son statut"},
+      edge:"En limite de la zone réservée à l'ONHYM (marge de 5 km) : la carte ne permet pas de trancher.",docs:"Ce que disent les documents officiels",docsN:"Données datées : elles ne remplacent pas une vérification au cadastre.",decree:"Décret",hint:"<b>Cliquez</b> n'importe où sur la carte pour voir son statut"},
     proof:h=>`Test à l'aveugle : <b class="num">${h}</b>`,
     layers:{score:"Score Madar",truecolor:"Couleurs réelles",ratios:"Composite d'indices",clay:"Argiles",iron:"Oxydes de fer",ree:"Terres rares (expérimental)",struct:"Structures : failles et anneaux",emit:"EMIT : minéraux (NASA)",lic:"Titres miniers"},
     emT:"Les minéraux vus par EMIT (NASA)",emP:(c,n)=>`Un spectromètre imageur à bord de la Station spatiale lit plus de 280 couleurs de la roche et nomme le minéral d'après la forme de son spectre. <b class="num">${c} %</b> de la zone imagée en <b class="num">${n}</b> passage(s). Les zones grises ne sont pas encore couvertes.`,emOn:"Cibles Madar où un minéral est plus concentré qu'alentour (×1,5 au moins)",emFe:"Oxydes de fer (ils couvrent presque toute la surface du désert, d'où une lecture à part)",emNc:"hors couverture EMIT",emNone:"pas de minéral net",
@@ -328,8 +329,8 @@ const T = {
     scenes:"Images utilisées",profile:{alteration:"Modèle altération hydrothermale : argiles et oxydes de fer",iron:"Modèle minerai de fer : fer ferrique et ferreux",carbonatite:"Modèle carbonatite : fer et terres rares (expérimental)"},
     rgb:["Rouge : argiles","Vert : oxydes de fer","Bleu : fer ferreux"],low:"faible",high:"fort",known:"Site connu",tc:"Sentinel-2, couleurs réelles"},
   en:{dir:"ltr",wm:"Minerals",lic:{layer:"Mining titles",title:"Mining titles",
-      st:{free:"Free",lapsed:"Lapsed title",active:"Active title",pending:"Application pending",unknown:"Not checked"},
-      stLong:{free:"No title on this site",lapsed:"A title was revoked, renounced or expired here: opportunity",active:"Active title held by a third party",pending:"A title application is under review",unknown:"Not yet checked in the mining cadastre"},
+      st:{free:"Free",lapsed:"Lapsed title",active:"Active title",pending:"Application pending",reserved:"Reserved (ONHYM)",unknown:"Not checked"},
+      stLong:{free:"No title on this site",lapsed:"A title was revoked, renounced or expired here: opportunity",active:"Active title held by a third party",pending:"A title application is under review",reserved:"Inside the area reserved for the State, exclusive to ONHYM. Rights acquired before the decree are preserved. Confirm with the regional directorate that the reservation is still in force.",unknown:"Not yet checked in the mining cadastre"},
       types:{AE:"Exploration authorisation",PR:"Research permit",LE:"Mining licence"},
       p:"Before any field work: is the target free, under title, or did an earlier title lapse there? The reference is the digital mining cadastre of the Ministry of Energy Transition, confirmed in writing with the regional mines directorate.",
       checked:d=>`Area last checked: <span class="num">${d}</span>`,never:"No official check recorded for this area yet.",
@@ -338,7 +339,7 @@ const T = {
       setSt:"Record your result",note:"Title number, holder, date…",verify:"Check in cadastre",gmaps:"Google Maps",
       copiedCo:"Coordinates copied: paste them into the cadastre search",probe:"Point on the map",inTitle:"Inside a recorded title",noTitle:"No title recorded in Madar at this point",
       nearest:(t,d)=>`Nearest target: <b>${t}</b>, <span class="num">${d}</span> km`,target:"Target",rank:"Rank",area:"Area",rel:"Strength",emit:"EMIT",struct:"Structure",
-      hint:"<b>Click</b> anywhere on the map to see its status"},
+      edge:"On the limit of the ONHYM reserved zone (5 km margin): the map cannot settle it.",docs:"What official documents say",docsN:"Dated facts; they do not replace a check in the cadastre today.",decree:"Decree",hint:"<b>Click</b> anywhere on the map to see its status"},
     proof:h=>`Blind test: <b class="num">${h}</b>`,
     layers:{score:"Madar score",truecolor:"True colour",ratios:"Index composite",clay:"Clay",iron:"Iron oxide",ree:"Rare earths (experimental)",struct:"Structure: faults and rings",emit:"EMIT: minerals (NASA)",lic:"Mining titles"},
     emT:"Minerals as EMIT sees them (NASA)",emP:(c,n)=>`An imaging spectrometer on the Space Station reads more than 280 colours of the rock and names the mineral from the shape of its spectrum. <b class="num">${c}%</b> of the area imaged in <b class="num">${n}</b> pass(es). Grey areas are not covered yet.`,emOn:"Madar targets where a mineral is more concentrated than around them (at least ×1.5)",emFe:"Iron oxides (they coat almost the whole desert surface, so they are read apart)",emNc:"outside EMIT coverage",emNone:"no clear mineral",
@@ -641,8 +642,8 @@ function focusTarget(r){
 }
 
 /* ---------- mining titles: licences.json (official checks) + this browser's own checks ---------- */
-const LS = ["free","lapsed","active","pending","unknown"];
-const LC = {free:"#7fc2a6", lapsed:"#e0a43a", active:"#d0644b", pending:"#6f9be0", unknown:"#6f877c"};
+const LS = ["free","lapsed","active","pending","reserved","unknown"];
+const LC = {free:"#7fc2a6", lapsed:"#e0a43a", active:"#d0644b", pending:"#6f9be0", reserved:"#b79ad9", unknown:"#6f877c"};
 const LKEY = "madar-lic-v1";
 let LIC = {registry:"https://dmcm.mem.gov.ma", sites:{}}, MINE = {}, probe = null, cardFor = null;
 try{ MINE = JSON.parse(localStorage.getItem(LKEY) || "{}") || {}; }catch(e){ MINE = {}; }
@@ -653,16 +654,30 @@ function loadLic(cb){
 const LS_SITE = () => (LIC.sites || {})[S().id] || {};
 function inPoly(la, lo, poly){ let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++){ const [ai, oi] = poly[i], [aj, oj] = poly[j]; if ((ai > la) !== (aj > la) && lo < (oj - oi) * (la - ai) / (aj - ai) + oi) c = !c; } return c; }
 function titlesAt(la, lo){ return (LS_SITE().titles || []).filter(ti => ti.poly && ti.poly.length > 2 && inPoly(la, lo, ti.poly)); }
+/* areas reserved by decree: "in", "edge" (closer to the limit than the digitising margin) or null */
+function zoneAt(la, lo){
+  for (const z of (LIC.zones || [])){
+    const kx = 111.32 * Math.cos(la * Math.PI / 180), ky = 110.9; let dm = 1e9;
+    z.poly.forEach((a, i) => { const b = z.poly[(i + 1) % z.poly.length], ax = (a[1] - lo) * kx, ay = (a[0] - la) * ky, dx = (b[1] - a[1]) * kx, dy = (b[0] - a[0]) * ky,
+      u = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy))); dm = Math.min(dm, Math.hypot(ax + u * dx, ay + u * dy)); });
+    if (dm < (z.tol_km || 0)) return {z, at: "edge"};
+    if (inPoly(la, lo, z.poly)) return {z, at: "in"};
+  }
+  return null;
+}
+const zoneSrc = zn => `<p>${L().lic.decree}: ${esc(zn.z.ref)}<br><a href="${esc(zn.z.url)}" target="_blank" rel="noopener" style="color:var(--sage-2)">${esc(zn.z.src)} ↗</a></p>`;
 const RANK = {active:4, pending:3, lapsed:2, free:1, unknown:0};
 function licOf(t){
   const site = LS_SITE(), mine = ((MINE[S().id] || {})[t.label]) || null, off = (site.targets || {})[t.label] || null;
   const tis = titlesAt(t.lat, t.lon).sort((a, b) => RANK[b.status] - RANK[a.status]);
+  const zn = zoneAt(t.lat, t.lon);
   let status = "unknown", title = tis[0] || null, src = null;
   if (title){ status = title.status; src = site.source || LIC.source || null; }
   else if (off && off.status){ status = off.status; src = off.source || site.source || null; }
+  else if (zn && zn.at === "in") status = "reserved";
   else if (site.checked){ status = "free"; src = site.source || null; }
-  if (mine && mine.status) return {status: mine.status, title, note: mine.note || "", date: mine.date, mine: true, official: status, src};
-  return {status, title, note: (off && off.note) || "", src, mine: false};
+  if (mine && mine.status) return {status: mine.status, title, note: mine.note || "", date: mine.date, mine: true, official: status, src, zn};
+  return {status, title, note: (off && off.note) || "", src, mine: false, zn};
 }
 function saveMine(label, patch){
   const id = S().id; MINE[id] = MINE[id] || {};
@@ -672,8 +687,11 @@ function saveMine(label, patch){
 }
 function nMine(){ return Object.values(MINE).reduce((a, o) => a + Object.keys(o || {}).length, 0); }
 function drawTitles(){
-  const tis = LS_SITE().titles || []; if (!tis.length) return;
-  const on = layer === "lic";
+  const on = layer === "lic", tis = LS_SITE().titles || [];
+  (LIC.zones || []).forEach(z => { if (!on) return;
+    cx.beginPath(); z.poly.forEach(([la, lo], i) => { const [x, y] = P(la, lo); i ? cx.lineTo(x, y) : cx.moveTo(x, y); }); cx.closePath();
+    cx.save(); cx.globalAlpha = .13; cx.fillStyle = LC.reserved; cx.fill(); cx.globalAlpha = 1; cx.setLineDash([10, 5]); cx.lineWidth = 1.6; cx.strokeStyle = LC.reserved; cx.stroke(); cx.restore(); });
+  if (!tis.length) return;
   tis.forEach(ti => { if (!ti.poly || ti.poly.length < 3) return;
     cx.beginPath(); ti.poly.forEach(([la, lo], i) => { const [x, y] = P(la, lo); i ? cx.lineTo(x, y) : cx.moveTo(x, y); }); cx.closePath();
     const c = LC[ti.status] || LC.unknown;
@@ -714,7 +732,8 @@ function openCard(f){
     card.innerHTML = `<button class="x" aria-label="close">×</button><div class="kick">${l.probe}</div>
       <h3 class="num" style="font-size:19px;margin-top:6px">${ll(probe.lat, probe.lon)}</h3>
       <div class="lbox">${probe.titles.length ? probe.titles.map(ti => `<div class="lh"><span>${l.inTitle}</span><span class="chip solid ${ti.status}">${l.st[ti.status]}</span></div>${titleKV(ti)}`).join("")
-        : `<div class="lh"><span class="chip ${LS_SITE().checked ? "free" : "unknown"}">${LS_SITE().checked ? l.st.free : l.st.unknown}</span></div><p>${LS_SITE().checked ? l.noTitle : l.stLong.unknown}</p>`}</div>
+        : (zn => zn && zn.at === "in" ? `<div class="lh"><span class="chip reserved">${l.st.reserved}</span></div><p>${l.stLong.reserved}</p>${zoneSrc(zn)}`
+        : `<div class="lh"><span class="chip ${LS_SITE().checked ? "free" : "unknown"}">${LS_SITE().checked ? l.st.free : l.st.unknown}</span></div><p>${LS_SITE().checked ? l.noTitle : l.stLong.unknown}</p>${zn ? `<p>${l.edge}</p>${zoneSrc(zn)}` : ""}`)(zoneAt(probe.lat, probe.lon))}</div>
       <p class="meta" style="margin:12px 0 0;font-size:12.5px;color:var(--sage)">${near}</p>
       <div class="btns"><button class="btn pri" data-a="verify" data-c="${probe.lat.toFixed(5)}, ${probe.lon.toFixed(5)}">${l.verify} ↗</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${probe.lat.toFixed(5)},${probe.lon.toFixed(5)}&t=k">${l.gmaps} ↗</a>${probe.near ? `<button class="btn" data-a="goto" data-l="${probe.near.label}">${l.target} ${probe.near.label}</button>` : ""}</div>`;
   } else if (f.kind === "t"){
@@ -728,7 +747,7 @@ function openCard(f){
       <div class="co"><span class="num">${ll(g.lat, g.lon)}</span><button class="copy" data-c="${g.lat.toFixed(5)}, ${g.lon.toFixed(5)}">${t.copy}</button></div>
       <dl class="kv">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
       <div class="lbox"><div class="lh"><span>${l.title}</span><span class="chip solid ${lic.status}">${l.st[lic.status]}</span></div>
-        <p>${l.stLong[lic.status]}</p>${ti ? titleKV(ti) : ""}${lic.src ? `<p>${l.src}: ${esc(lic.src)}</p>` : ""}
+        <p>${l.stLong[lic.status]}</p>${lic.zn ? (lic.zn.at === "edge" ? `<p>${l.edge}</p>` : lic.status !== "reserved" ? `<p>${l.stLong.reserved}</p>` : "") + zoneSrc(lic.zn) : ""}${ti ? titleKV(ti) : ""}${lic.src ? `<p>${l.src}: ${esc(lic.src)}</p>` : ""}
         <div style="margin-top:12px;font-size:12px;color:var(--sage)">${l.setSt}${lic.mine ? ` · <span class="num">${esc(lic.date || "")}</span>` : ""}</div>
         <div class="seg">${["free","lapsed","active","pending"].map(k => `<button class="${k}" data-st="${k}" aria-pressed="${lic.mine && lic.status === k}">${l.st[k]}</button>`).join("")}</div>
         <input class="note" id="note" placeholder="${l.note}" value="${esc(lic.mine ? lic.note : "")}">
@@ -745,12 +764,13 @@ function openCard(f){
   const go = card.querySelector("[data-a=goto]"); if (go) go.onclick = () => { const g = s.targets.find(x => x.label === go.dataset.l); if (g) focusTarget(g.rank); };
 }
 function renderLic(){
-  const t = L(), l = t.lic, s = S(), site = LS_SITE(), n = {free:0, lapsed:0, active:0, pending:0, unknown:0};
+  const t = L(), l = t.lic, s = S(), site = LS_SITE(), n = {free:0, lapsed:0, active:0, pending:0, reserved:0, unknown:0};
   s.targets.forEach(g => n[licOf(g).status]++);
   const nm = nMine();
   $("lic").innerHTML = `<h2 class="title">${l.title}</h2><p>${l.p}</p>
     <div class="tally">${LS.map(k => `<div style="border-color:${n[k] ? LC[k] : "var(--rule)"}"><b class="num" style="color:${n[k] ? LC[k] : "var(--sage-2)"}">${n[k]}</b><span>${l.st[k]}</span></div>`).join("")}</div>
     <p class="meta" style="font-size:12px;color:var(--sage-2)">${site.checked ? l.checked(esc(site.checked)) : l.never}${site.source ? " · " + esc(site.source) : ""}</p>
+    ${(site.docs || []).length ? `<div class="odoc"><h3>${l.docs}</h3><ul>${site.docs.map(d => `<li><b class="num">${esc(d.year)}</b>${esc(d[lang] || d.fr)}<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.src)} ↗</a></li>`).join("")}</ul><p style="font-size:12px;color:var(--sage-2)">${l.docsN}</p></div>` : ""}
     ${nm ? `<p class="meta" style="font-size:12px;color:var(--sage-2);margin-top:4px">${l.local(nm)}</p>` : ""}
     <div class="btns"><a class="btn pri" href="${esc(LIC.registry || "https://dmcm.mem.gov.ma")}" target="_blank" rel="noopener">${l.open} ↗</a>${nm ? `<button class="btn" id="licx">${ICON.dl} ${l.export}</button>` : `<button class="btn" id="licmap">${l.layer}</button>`}</div>`;
   const x = $("licx"); if (x) x.onclick = exportLic;
