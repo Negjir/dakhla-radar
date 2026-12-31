@@ -1,6 +1,393 @@
 {
-  "registry": "https://dmcm.mem.gov.ma",
-  "source": "Cadastre minier numérique du Maroc (MTEDD) + direction régionale des mines",
-  "note": "Fill per site: 'checked' (date of an official check of the whole box), 'titles' (polygons [[lat,lon],...] with status active|lapsed|pending, type AE|PR|LE, holder, number, substance, granted, expires) and/or 'targets' {T4:{status,note,source}}. A target inside no title in a checked site counts as free.",
-  "sites": {}
+ "registry": "https://dmcm.mem.gov.ma",
+ "source": "Cadastre minier numérique du Maroc (MTEDD) + direction régionale des mines",
+ "note": "Fill per site: 'checked' (date of an official check of the whole box), 'titles' (polygons [[lat,lon],...] with status active|lapsed|pending, type AE|PR|LE, holder, number, substance, granted, expires) and/or 'targets' {T4:{status,note,source}}. A target inside no title in a checked site counts as free. 'docs' = dated official facts per site. 'titles' may carry 'asof' + 'url'. None of this replaces a cadastre check, so neither sets 'checked'.",
+ "sites": {
+  "anzarane": {
+   "docs": [
+    {
+     "year": "2023",
+     "src": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "ar": "14 رخصة بحث مسحوبة أو متخلى عنها تتقاطع مع مربع المسح، عرضتها الوزارة لإعادة المنح ابتداءً من فاتح مارس 2023. الهدفان T5 وT10 داخل الرخصة 4238017. أصحابها السابقون غير مذكورين، وقد تكون مُنحت من جديد بعد ذلك.",
+     "fr": "14 permis de recherche retirés ou abandonnés recoupent le carré scanné ; le ministère les a proposés à la réattribution à partir du 1er mars 2023. Les cibles T5 et T10 sont dans le permis 4238017. Les anciens titulaires ne sont pas cités, et ces permis ont pu être réattribués depuis.",
+     "en": "14 withdrawn or abandoned exploration permits overlap the scanned box; the ministry offered them for re-grant from 1 March 2023. Targets T5 and T10 lie inside permit 4238017. Former holders are not named, and the permits may have been granted again since."
+    },
+    {
+     "year": "2016",
+     "ar": "خارج المنطقة الحصرية. حزام رخص مرسوم شرق وجنوب مربع المسح، قرب حافته. الأسماء والأرقام غير مذكورة.",
+     "fr": "Hors zone d'exclusivité. Une ceinture de permis est dessinée à l'est et au sud du carré scanné, près de son bord. Ni noms ni numéros.",
+     "en": "Outside the exclusive zone. A belt of permits is drawn east and south of the scanned box, near its edge. No names or numbers.",
+     "src": "Direction régionale de Dakhla (ministère de l'Énergie et des Mines), monographie, 2016",
+     "url": "https://wsrw.org/files/dated/2016-07-31/direction_rgionale_de_dakhla_2016.pdf"
+    }
+   ],
+   "titles": [
+    {
+     "number": "2038000",
+     "type": "PR",
+     "status": "lapsed",
+     "asof": "2023-02-03",
+     "source": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "poly": [
+      [
+       23.40422,
+       -14.67742
+      ],
+      [
+       23.40414,
+       -14.63827
+      ],
+      [
+       23.36801,
+       -14.63837
+      ],
+      [
+       23.36809,
+       -14.67751
+      ]
+     ]
+    },
+    {
+     "number": "2038001",
+     "type": "PR",
+     "status": "lapsed",
+     "asof": "2023-02-03",
+     "source": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "poly": [
+      [
+       23.40371,
+       -14.63728
+      ],
+      [
+       23.40362,
+       -14.59813
+      ],
+      [
+       23.36749,
+       -14.59824
+      ],
+      [
+       23.36758,
+       -14.63738
+      ]
+     ]
+    },
+    {
+     "number": "2038002",
+     "type": "PR",
+     "status": "lapsed",
+     "asof": "2023-02-03",
+     "source": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "poly": [
+      [
+       23.44104,
+       -14.61942
+      ],
+      [
+       23.44094,
+       -14.58026
+      ],
+      [
+       23.40481,
+       -14.58037
+      ],
+      [
+       23.40491,
+       -14.61952
+      ]
+     ]
+    },
+    {
+     "number": "2038003",
+     "type": "PR",
+     "status": "lapsed",
+     "asof": "2023-02-03",
+     "source": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "poly": [
+      [
+       23.44106,
+       -14.57899
+      ],
+      [
+       23.44095,
+       -14.53983
+      ],
+      [
+       23.40482,
+       -14.53996
+      ],
+      [
+       23.40493,
+       -14.57911
+      ]
+     ]
+    },
+    {
+     "number": "2038004",
+     "type": "PR",
+     "status": "lapsed",
+     "asof": "2023-02-03",
+     "source": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "poly": [
+      [
+       23.51887,
+       -14.57504
+      ],
+      [
+       23.51876,
+       -14.53586
+      ],
+      [
+       23.48263,
+       -14.53599
+      ],
+      [
+       23.48274,
+       -14.57516
+      ]
+     ]
+    },
+    {
+     "number": "2038005",
+     "type": "PR",
+     "status": "lapsed",
+     "asof": "2023-02-03",
+     "source": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "poly": [
+      [
+       23.47894,
+       -14.57357
+      ],
+      [
+       23.47883,
+       -14.5344
+      ],
+      [
+       23.4427,
+       -14.53453
+      ],
+      [
+       23.44281,
+       -14.57369
+      ]
+     ]
+    },
+    {
+     "number": "2038006",
+     "type": "PR",
+     "status": "lapsed",
+     "asof": "2023-02-03",
+     "source": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "poly": [
+      [
+       23.47865,
+       -14.61428
+      ],
+      [
+       23.47855,
+       -14.57511
+      ],
+      [
+       23.44242,
+       -14.57523
+      ],
+      [
+       23.44252,
+       -14.61438
+      ]
+     ]
+    },
+    {
+     "number": "2038007",
+     "type": "PR",
+     "status": "lapsed",
+     "asof": "2023-02-03",
+     "source": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "poly": [
+      [
+       23.44349,
+       -14.66267
+      ],
+      [
+       23.4434,
+       -14.62351
+      ],
+      [
+       23.40727,
+       -14.62361
+      ],
+      [
+       23.40736,
+       -14.66276
+      ]
+     ]
+    },
+    {
+     "number": "2038008",
+     "type": "PR",
+     "status": "lapsed",
+     "asof": "2023-02-03",
+     "source": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "poly": [
+      [
+       23.42999,
+       -14.7193
+      ],
+      [
+       23.42991,
+       -14.68014
+      ],
+      [
+       23.39378,
+       -14.68023
+      ],
+      [
+       23.39385,
+       -14.71938
+      ]
+     ]
+    },
+    {
+     "number": "2038009",
+     "type": "PR",
+     "status": "lapsed",
+     "asof": "2023-02-03",
+     "source": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "poly": [
+      [
+       23.42444,
+       -14.75888
+      ],
+      [
+       23.42438,
+       -14.71973
+      ],
+      [
+       23.38825,
+       -14.71981
+      ],
+      [
+       23.38831,
+       -14.75895
+      ]
+     ]
+    },
+    {
+     "number": "4238017",
+     "type": "PR",
+     "status": "lapsed",
+     "asof": "2023-02-03",
+     "source": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "poly": [
+      [
+       23.47972,
+       -14.71154
+      ],
+      [
+       23.47964,
+       -14.67237
+      ],
+      [
+       23.44351,
+       -14.67246
+      ],
+      [
+       23.44359,
+       -14.71162
+      ]
+     ]
+    },
+    {
+     "number": "4238018",
+     "type": "PR",
+     "status": "lapsed",
+     "asof": "2023-02-03",
+     "source": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "poly": [
+      [
+       23.44357,
+       -14.70183
+      ],
+      [
+       23.44349,
+       -14.66267
+      ],
+      [
+       23.40736,
+       -14.66276
+      ],
+      [
+       23.40744,
+       -14.70191
+      ]
+     ]
+    },
+    {
+     "number": "4238019",
+     "type": "PR",
+     "status": "lapsed",
+     "asof": "2023-02-03",
+     "source": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "poly": [
+      [
+       23.46031,
+       -14.75041
+      ],
+      [
+       23.46025,
+       -14.71125
+      ],
+      [
+       23.42411,
+       -14.71133
+      ],
+      [
+       23.42418,
+       -14.75048
+      ]
+     ]
+    },
+    {
+     "number": "4238020",
+     "type": "PR",
+     "status": "lapsed",
+     "asof": "2023-02-03",
+     "source": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "poly": [
+      [
+       23.43048,
+       -14.79813
+      ],
+      [
+       23.43043,
+       -14.75898
+      ],
+      [
+       23.3943,
+       -14.75904
+      ],
+      [
+       23.39435,
+       -14.79819
+      ]
+     ]
+    }
+   ]
+  }
+ }
 }
