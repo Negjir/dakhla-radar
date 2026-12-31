@@ -1,8 +1,144 @@
 {
  "registry": "https://dmcm.mem.gov.ma",
  "source": "Cadastre minier numérique du Maroc (MTEDD) + direction régionale des mines",
- "note": "Fill per site: 'checked' (date of an official check of the whole box), 'titles' (polygons [[lat,lon],...] with status active|lapsed|pending, type AE|PR|LE, holder, number, substance, granted, expires) and/or 'targets' {T4:{status,note,source}}. A target inside no title in a checked site counts as free. 'docs' = dated official facts per site. 'titles' may carry 'asof' + 'url'. None of this replaces a cadastre check, so neither sets 'checked'.",
+ "note": "Fill per site: 'checked' (date of an official check of the whole box), 'titles' (polygons [[lat,lon],...] with status active|lapsed|pending, type AE|PR|LE, holder, number, substance, granted, expires) and/or 'targets' {T4:{status,note,source}}. A target inside no title in a checked site counts as free. 'zones' = areas reserved by decree (digitised, tol_km = uncertainty); 'docs' = dated official facts per site. 'titles' may carry 'asof' + 'url'. None of this replaces a cadastre check, so neither sets 'checked'.",
  "sites": {
+  "tichla_nw": {
+   "docs": [
+    {
+     "year": "2019",
+     "ar": "مشروع «تيشلا أوسرد» (ذهب ونحاس) لـ ONHYM بشراكة مع Metalex. حدوده الدقيقة غير منشورة في التقرير.",
+     "fr": "Projet « Tichla Awserd » (Au, Cu) : ONHYM en partenariat avec Metalex. Limites précises non publiées dans le rapport.",
+     "en": "“Tichla Awserd” project (Au, Cu): ONHYM in partnership with Metalex. Exact limits not given in the report.",
+     "src": "ONHYM, rapport annuel 2019",
+     "url": "https://www.onhym.com/sites/default/files/onhym_fr_2019_0.pdf"
+    },
+    {
+     "year": "2016",
+     "ar": "لا تظهر أي رخصة داخل مربع المسح على خريطة المديرية؛ المربع كله داخل المنطقة الحصرية.",
+     "fr": "Aucun permis dessiné dans le carré scanné sur la carte de la direction ; tout le carré est en zone d'exclusivité.",
+     "en": "No permit drawn inside the scanned box on the directorate's map; the whole box is in the exclusive zone.",
+     "src": "Direction régionale de Dakhla (ministère de l'Énergie et des Mines), monographie, 2016",
+     "url": "https://wsrw.org/files/dated/2016-07-31/direction_rgionale_de_dakhla_2016.pdf"
+    }
+   ]
+  },
+  "lafhouda": {
+   "docs": [
+    {
+     "year": "2025",
+     "ar": "كليبات لفحودة ودراك فرنان: ONHYM مع جامعة محمد السادس متعددة التخصصات (بوتاس).",
+     "fr": "Glibat Lafhouda et Drag Farnan : ONHYM avec l'Université Mohammed VI Polytechnique (potasse).",
+     "en": "Glibat Lafhouda and Drag Farnan: ONHYM with Mohammed VI Polytechnic University (potash).",
+     "src": "Atalayar, 5 avril 2025 (conseil d'administration ONHYM)",
+     "url": "https://www.atalayar.com/en/economy-and-business/morocco-wants-to-exploit-its-potential-in-terms-of-rare-earths-and-strategic-metals/20250405090000212952.html"
+    },
+    {
+     "year": "2016",
+     "ar": "لا تظهر أي رخصة داخل مربع المسح؛ المربع كله داخل المنطقة الحصرية.",
+     "fr": "Aucun permis dessiné dans le carré scanné ; tout le carré est en zone d'exclusivité.",
+     "en": "No permit drawn inside the scanned box; the whole box is in the exclusive zone.",
+     "src": "Direction régionale de Dakhla (ministère de l'Énergie et des Mines), monographie, 2016",
+     "url": "https://wsrw.org/files/dated/2016-07-31/direction_rgionale_de_dakhla_2016.pdf"
+    }
+   ]
+  },
+  "twihinate": {
+   "docs": [
+    {
+     "year": "2025",
+     "ar": "ONHYM شريك مع مجموعة مناجم (Managem) في لملاكة وتويهينات للعناصر النادرة.",
+     "fr": "ONHYM associé au groupe Managem sur Lamlaga et Twihinate (terres rares).",
+     "en": "ONHYM partnered with the Managem group on Lamlaga and Twihinate (rare earths).",
+     "src": "Atalayar, 5 avril 2025 (conseil d'administration ONHYM)",
+     "url": "https://www.atalayar.com/en/economy-and-business/morocco-wants-to-exploit-its-potential-in-terms-of-rare-earths-and-strategic-metals/20250405090000212952.html"
+    },
+    {
+     "year": "2019",
+     "ar": "«تويهينات المركز» ضمن الأشغال الذاتية لـ ONHYM، مع حملات حفر.",
+     "fr": "« Twihinate Centre » : activité propre de l'ONHYM, avec campagnes de sondages.",
+     "en": "“Twihinate Centre”: ONHYM's own project, with drilling campaigns.",
+     "src": "ONHYM, rapport annuel 2019",
+     "url": "https://www.onhym.com/sites/default/files/onhym_fr_2019_0.pdf"
+    },
+    {
+     "year": "2016",
+     "ar": "عدة رخص مرسومة داخل مربع المسح، وحدّ المنطقة الحصرية يمر فيه. الأسماء والأرقام غير مذكورة.",
+     "fr": "Plusieurs permis dessinés dans le carré scanné, traversé par la limite de la zone d'exclusivité. Ni noms ni numéros.",
+     "en": "Several permits drawn inside the scanned box, which the exclusive-zone limit crosses. No names or numbers.",
+     "src": "Direction régionale de Dakhla (ministère de l'Énergie et des Mines), monographie, 2016",
+     "url": "https://wsrw.org/files/dated/2016-07-31/direction_rgionale_de_dakhla_2016.pdf"
+    }
+   ]
+  },
+  "chenna": {
+   "docs": [
+    {
+     "year": "2023",
+     "src": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "ar": "رخصة بحث واحدة مسحوبة أو متخلى عنها (4238021) تتقاطع مع طرف المربع، ولا يقع أي هدف داخلها.",
+     "fr": "Un permis retiré ou abandonné (4238021) recoupe le bord du carré ; aucune cible à l'intérieur.",
+     "en": "One withdrawn or abandoned permit (4238021) overlaps the edge of the box; no target inside it."
+    },
+    {
+     "year": "2019",
+     "ar": "«شنّة» (ذهب ونحاس) ضمن الأشغال الذاتية لـ ONHYM، مع حفر 696 م. موقعه الدقيق غير منشور.",
+     "fr": "« Chenna » (Au, Cu) : activité propre de l'ONHYM, 696 m forés. Position précise non publiée.",
+     "en": "“Chenna” (Au, Cu): ONHYM's own project, 696 m drilled. Exact position not published.",
+     "src": "ONHYM, rapport annuel 2019",
+     "url": "https://www.onhym.com/sites/default/files/onhym_fr_2019_0.pdf"
+    },
+    {
+     "year": "2016",
+     "ar": "رخص مرسومة قرب أطراف مربع المسح. الأسماء والأرقام غير مذكورة.",
+     "fr": "Permis dessinés près des bords du carré scanné. Ni noms ni numéros.",
+     "en": "Permits drawn near the edges of the scanned box. No names or numbers.",
+     "src": "Direction régionale de Dakhla (ministère de l'Énergie et des Mines), monographie, 2016",
+     "url": "https://wsrw.org/files/dated/2016-07-31/direction_rgionale_de_dakhla_2016.pdf"
+    }
+   ],
+   "titles": [
+    {
+     "number": "4238021",
+     "type": "PR",
+     "status": "lapsed",
+     "asof": "2023-02-03",
+     "source": "Ministère de la Transition énergétique, liste des permis de recherche retirés ou abandonnés, 3 février 2023",
+     "url": "https://www.mem.gov.ma/ar/pages/actualite7463.html?act=369",
+     "poly": [
+      [
+       23.00335,
+       -15.73126
+      ],
+      [
+       23.00353,
+       -15.69224
+      ],
+      [
+       22.9674,
+       -15.69205
+      ],
+      [
+       22.96722,
+       -15.73107
+      ]
+     ]
+    }
+   ]
+  },
+  "tigba": {
+   "docs": [
+    {
+     "year": "2016",
+     "ar": "مربع المسح داخل المنطقة الحصرية، مع رخص مرسومة عند طرفه الشمالي. الأسماء والأرقام غير مذكورة.",
+     "fr": "Carré scanné en zone d'exclusivité, avec des permis dessinés à son bord nord. Ni noms ni numéros.",
+     "en": "Scanned box in the exclusive zone, with permits drawn at its northern edge. No names or numbers.",
+     "src": "Direction régionale de Dakhla (ministère de l'Énergie et des Mines), monographie, 2016",
+     "url": "https://wsrw.org/files/dated/2016-07-31/direction_rgionale_de_dakhla_2016.pdf"
+    }
+   ]
+  },
   "anzarane": {
    "docs": [
     {
@@ -389,5 +525,55 @@
     }
    ]
   }
- }
+ },
+ "zones": [
+  {
+   "id": "onhym-2002",
+   "status": "reserved",
+   "holder": "ONHYM",
+   "ref": "Décret n° 2-02-548 du 7 août 2002 (BO n° 5040, 19 septembre 2002)",
+   "tol_km": 5,
+   "poly": [
+    [
+     21.43,
+     -16.14
+    ],
+    [
+     22.67,
+     -16.05
+    ],
+    [
+     23.2,
+     -14.68
+    ],
+    [
+     23.78,
+     -14.19
+    ],
+    [
+     25.38,
+     -12.01
+    ],
+    [
+     23.92,
+     -12.05
+    ],
+    [
+     23.44,
+     -12.6
+    ],
+    [
+     22.28,
+     -13.12
+    ],
+    [
+     21.44,
+     -13.05
+    ]
+   ],
+   "src": "Direction régionale de Dakhla (ministère de l'Énergie et des Mines), monographie, 2016",
+   "url": "https://wsrw.org/files/dated/2016-07-31/direction_rgionale_de_dakhla_2016.pdf",
+   "digitised": "2026-12-30, from the graticule of the 2016 map, points A to I; the decree's own coordinate table was not reachable"
+  }
+ ]
 }
